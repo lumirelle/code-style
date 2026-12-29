@@ -11,6 +11,7 @@ const DEFAULT_IGNORES: readonly string[] = [
   '**/yarn.lock',
   '**/pnpm-lock.yaml',
   '**/bun.lockb',
+  '**/aube-lock.yaml', // Local addition to the upstream defaults.
 
   '**/output',
   '**/coverage',
