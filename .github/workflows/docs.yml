@@ -22,7 +22,7 @@ jobs:
       - name: Setup mise
         uses: lumirelle/workflows/setup-mise@v12
         with:
-          cache-preset: nub
+          cache-preset: aube
 
       - name: Build package
         run: mise run //packages/config:build

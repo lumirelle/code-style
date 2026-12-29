@@ -2,8 +2,8 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync,
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import process from 'node:process'
-import { isJsonObject, parseJsonChecked } from '../scripts/json'
-import { CORPUS_MANIFEST } from './corpus'
+import { isJsonObject, parseJsonChecked } from '../scripts/json.ts'
+import { CORPUS_MANIFEST } from './corpus.ts'
 
 const resolver = createRequire(import.meta.url)
 

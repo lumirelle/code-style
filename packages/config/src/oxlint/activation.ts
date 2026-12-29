@@ -1,6 +1,6 @@
-import type { PackageManifest } from './project'
-import { hasDirectDependency } from './project'
-import type { BlockName, ModuleOptions, OxlintOptions, TargetOptions } from './types'
+import type { PackageManifest } from './project.ts'
+import { hasDirectDependency } from './project.ts'
+import type { BlockName, ModuleOptions, OxlintOptions, TargetOptions } from './types.ts'
 
 function resolvedToggle(value: boolean | object | undefined, detected: boolean): boolean {
   return value === undefined ? detected : value !== false

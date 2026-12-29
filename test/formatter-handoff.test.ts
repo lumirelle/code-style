@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { OXFMT_BIN, OXLINT_BIN, PACKAGE_ENTRY_PATH } from '../scripts/tooling'
+import { OXFMT_BIN, OXLINT_BIN, PACKAGE_ENTRY_PATH } from '../scripts/tooling.ts'
 
 type Snapshot = Record<string, Buffer>
 

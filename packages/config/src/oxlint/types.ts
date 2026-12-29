@@ -1,5 +1,5 @@
 import type { OxlintConfig } from 'oxlint'
-import type { IgnorePatterns } from '../ignores'
+import type { IgnorePatterns } from '../ignores.ts'
 
 /** Short names of the built-in named blocks. */
 export type BlockName = 'javascript' | 'typescript' | 'jsx' | 'react' | 'nextjs' | 'vue' | 'node' | 'jest' | 'vitest'

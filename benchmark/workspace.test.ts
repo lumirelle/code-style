@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { isJsonObject, parseJsonChecked } from '../scripts/json'
+import { isJsonObject, parseJsonChecked } from '../scripts/json.ts'
 
 const benchmarkDirectory = fileURLToPath(new URL('.', import.meta.url))
 const rootDirectory = fileURLToPath(new URL('..', import.meta.url))
@@ -14,7 +14,6 @@ interface WorkspaceManifest {
   private?: boolean
   publishConfig?: unknown
   devDependencies?: Record<string, string>
-  workspaces?: { packages?: string[] }
 }
 
 function isWorkspaceManifest(value: unknown): value is WorkspaceManifest {
@@ -24,7 +23,6 @@ function isWorkspaceManifest(value: unknown): value is WorkspaceManifest {
 describe('the benchmark workspace wiring', () => {
   it('is a private, unpublished workspace member with pinned dependencies', () => {
     const manifest = parseJsonChecked(read(`${benchmarkDirectory}package.json`), isWorkspaceManifest)
-    const rootManifest = parseJsonChecked(read(`${rootDirectory}package.json`), isWorkspaceManifest)
 
     expect(manifest.private).toBe(true)
     expect(manifest.publishConfig).toBeUndefined()
@@ -34,7 +32,7 @@ describe('the benchmark workspace wiring', () => {
       oxlint: '1.98.0',
       tsrs: '7.1.0',
     })
-    expect(rootManifest.workspaces?.packages).toContain('benchmark')
+    expect(read(`${rootDirectory}aube-workspace.yaml`)).toContain("  - 'benchmark'")
   })
 
   it('provides a documented mise task with a build prerequisite', () => {
@@ -49,7 +47,7 @@ describe('the benchmark workspace wiring', () => {
     expect(rootBenchmarkTask).toContain('depends = "build"')
     expect(rootBenchmarkTask).toContain('//benchmark:benchmark')
     expect(benchmarkMise).toContain('[tasks.benchmark]')
-    expect(benchmarkMise).toContain('nub index.ts')
+    expect(benchmarkMise).toContain('node index.ts')
 
     const readme = read(`${benchmarkDirectory}README.md`)
     expect(readme).toContain('mise run benchmark')

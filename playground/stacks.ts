@@ -3,7 +3,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { OxlintConfig } from 'oxlint'
-import { isJsonObject, parseJsonChecked } from '../scripts/json'
+import { isJsonObject, parseJsonChecked } from '../scripts/json.ts'
 
 const PLAYGROUND_DIRECTORY = import.meta.dirname
 

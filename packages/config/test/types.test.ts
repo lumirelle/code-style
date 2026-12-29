@@ -13,8 +13,8 @@ import type {
   Rules,
   TargetOptions,
   TypeScriptOptions,
-} from '../src'
-import { oxfmt, oxlint } from '../src'
+} from '../src/index.ts'
+import { oxfmt, oxlint } from '../src/index.ts'
 
 describe('native public option types', () => {
   it('preserves native formatter types and accepts an ignore callback', () => {

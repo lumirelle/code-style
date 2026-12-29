@@ -4,21 +4,21 @@ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { cpus, release, tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import process from 'node:process'
-import type { OxlintProcessResult } from '../scripts/oxlint-report'
-import { REPO_ROOT } from '../scripts/tooling'
-import { CORPUS_BYTES, CORPUS_FILES_PER_TYPE, CORPUS_KINDS, CORPUS_MANIFEST, createCorpus } from './corpus'
+import type { OxlintProcessResult } from '../scripts/oxlint-report.ts'
+import { REPO_ROOT } from '../scripts/tooling.ts'
+import { CORPUS_BYTES, CORPUS_FILES_PER_TYPE, CORPUS_KINDS, CORPUS_MANIFEST, createCorpus } from './corpus.ts'
 import {
   assertNoInheritedConfigs,
   createCorpusFixture,
   resolveBackend,
   resolveBuiltProject,
   resolveOxlint,
-} from './fixture'
-import { ARM_NAMES, FRESH_ROUNDS, ORDERS, PRIME_RUNS_PER_ARM, WARM_ROUNDS, orderForRound } from './schedule'
-import type { Arm } from './schedule'
-import type { SampleStats } from './stats'
-import { summarize, summarizePairedDelta } from './stats'
-import { validateOxlintResult } from './validation'
+} from './fixture.ts'
+import { ARM_NAMES, FRESH_ROUNDS, ORDERS, PRIME_RUNS_PER_ARM, WARM_ROUNDS, orderForRound } from './schedule.ts'
+import type { Arm } from './schedule.ts'
+import type { SampleStats } from './stats.ts'
+import { summarize, summarizePairedDelta } from './stats.ts'
+import { validateOxlintResult } from './validation.ts'
 
 type Phase = 'fresh' | 'warm'
 

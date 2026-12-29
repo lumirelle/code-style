@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import type { BenchmarkEvidence } from './runner'
+import type { BenchmarkEvidence } from './runner.ts'
 
 /** Writes one JSON evidence document with stable two-space formatting and a trailing newline. */
 export function writeEvidenceDocument(outputPath: string, evidence: BenchmarkEvidence): void {

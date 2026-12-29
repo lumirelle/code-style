@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer'
 import { describe, expect, it } from 'vitest'
-import { CORPUS_BYTES, CORPUS_FILE_COUNT, CORPUS_FILES_PER_TYPE, CORPUS_MANIFEST, createCorpus } from './corpus'
+import { CORPUS_BYTES, CORPUS_FILE_COUNT, CORPUS_FILES_PER_TYPE, CORPUS_MANIFEST, createCorpus } from './corpus.ts'
 
 describe('the deterministic benchmark corpus', () => {
   it('generates the full 1,000-file, 699,043-byte fixture deterministically', () => {

@@ -1,10 +1,10 @@
 import { spawnSync } from 'node:child_process'
 import process from 'node:process'
-import type { NormalizedDiagnostic } from '../scripts/oxlint-report'
-import { normalizeOxlintReport, requireOxlintReport } from '../scripts/oxlint-report'
-import { OXLINT_BIN } from '../scripts/tooling'
-import type { StackCatalog, StackExample } from './stacks'
-import { createStackCatalog } from './stacks'
+import type { NormalizedDiagnostic } from '../scripts/oxlint-report.ts'
+import { normalizeOxlintReport, requireOxlintReport } from '../scripts/oxlint-report.ts'
+import { OXLINT_BIN } from '../scripts/tooling.ts'
+import type { StackCatalog, StackExample } from './stacks.ts'
+import { createStackCatalog } from './stacks.ts'
 
 export interface StackLintResult {
   status: number | null

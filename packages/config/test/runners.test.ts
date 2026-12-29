@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import type { NormalizedDiagnostic as Diagnostic } from '../../../scripts/oxlint-report'
-import type { RuleConfig, Rules } from '../src'
-import { oxlint } from '../src'
-import { conditions, rules as inventory } from '../src/oxlint/rules'
-import { asRules, configSource, effectiveRules } from './helpers/effective-config'
-import { createNativeProject, lintNativeProject } from './helpers/native-oxlint'
+import type { NormalizedDiagnostic as Diagnostic } from '../../../scripts/oxlint-report.ts'
+import type { RuleConfig, Rules } from '../src/index.ts'
+import { oxlint } from '../src/index.ts'
+import { conditions, rules as inventory } from '../src/oxlint/rules.ts'
+import { asRules, configSource, effectiveRules } from './helpers/effective-config.ts'
+import { createNativeProject, lintNativeProject } from './helpers/native-oxlint.ts'
 
 const TEST_EXCEPTION: Rules = { ...conditions.tests.rules }
 const JEST_RULES: Rules = { ...inventory.jest }

@@ -1,12 +1,12 @@
 import type { Composer } from '@oxlint-flat-config/composer'
 import { composer } from '@oxlint-flat-config/composer'
 import type { ConfigInput } from 'oxlint-flat-config'
-import { createBlocks } from './blocks'
-import { resolveProject } from './project'
-import { findCallerConfigLocation, selectTypeAware } from './semantic'
-import type { OxlintOptions } from './types'
+import { createBlocks } from './blocks.ts'
+import { resolveProject } from './project.ts'
+import { findCallerConfigLocation, selectTypeAware } from './semantic.ts'
+import type { OxlintOptions } from './types.ts'
 
-export type * from './types'
+export type * from './types.ts'
 export type { Composer } from '@oxlint-flat-config/composer'
 export type { ConfigInput } from 'oxlint-flat-config'
 

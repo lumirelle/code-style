@@ -1,6 +1,6 @@
 import process from 'node:process'
-import { lintStackExample } from './stack-harness'
-import { createStackCatalog } from './stacks'
+import { lintStackExample } from './stack-harness.ts'
+import { createStackCatalog } from './stacks.ts'
 
 const USAGE = 'Usage: mise run play [stack]'
 

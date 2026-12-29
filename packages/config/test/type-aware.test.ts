@@ -8,18 +8,18 @@ import process from 'node:process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import type { OxlintConfig } from 'oxlint'
 import { describe, expect, it } from 'vitest'
-import { isJsonObject, parseJsonChecked } from '../../../scripts/json'
-import { OXLINT_BIN } from '../../../scripts/tooling'
-import { oxlint } from '../src'
-import { effectiveRules } from './helpers/effective-config'
+import { isJsonObject, parseJsonChecked } from '../../../scripts/json.ts'
+import { OXLINT_BIN } from '../../../scripts/tooling.ts'
+import { oxlint } from '../src/index.ts'
+import { effectiveRules } from './helpers/effective-config.ts'
 import {
   lintNativeWorkspace,
   nativeBackendEnvironment,
   runNativeOxlint,
   PACKAGE_ENTRY_URL,
   writeWorkspaceFile,
-} from './helpers/native-oxlint'
-import { scratchDirectory } from './helpers/oxlint-binary'
+} from './helpers/native-oxlint.ts'
+import { scratchDirectory } from './helpers/oxlint-binary.ts'
 
 const SOURCE_SPECIFIER = JSON.stringify(new URL('../src/index.ts', import.meta.url).href)
 

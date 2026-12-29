@@ -1,17 +1,17 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { isJsonObject, parseJsonChecked } from '../../../scripts/json'
-import type { Rules } from '../src'
-import { oxlint } from '../src'
-import { conditions, rules as inventory } from '../src/oxlint/rules'
-import { asRules, configSource, effectiveRules, resolveConsumerConfig } from './helpers/effective-config'
+import { isJsonObject, parseJsonChecked } from '../../../scripts/json.ts'
+import type { Rules } from '../src/index.ts'
+import { oxlint } from '../src/index.ts'
+import { conditions, rules as inventory } from '../src/oxlint/rules.ts'
+import { asRules, configSource, effectiveRules, resolveConsumerConfig } from './helpers/effective-config.ts'
 import {
   createNativeProject,
   lintNativeProject,
   ruleIdsFor,
   runNativeOxlint,
   PACKAGE_ENTRY_URL,
-} from './helpers/native-oxlint'
+} from './helpers/native-oxlint.ts'
 
 const TEST_EXCEPTION: Rules = {
   ...conditions.tests.rules,

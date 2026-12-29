@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ARM_NAMES, FRESH_ROUNDS, ORDERS, WARM_ROUNDS, orderForRound, ordersForRounds } from './schedule'
+import { ARM_NAMES, FRESH_ROUNDS, ORDERS, WARM_ROUNDS, orderForRound, ordersForRounds } from './schedule.ts'
 
 function permutations<T>(values: readonly T[]): T[][] {
   if (values.length <= 1) {

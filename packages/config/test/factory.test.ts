@@ -4,10 +4,10 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { OxlintConfig } from 'oxlint'
 import { describe, expect, it } from 'vitest'
-import type { Rules } from '../src'
-import { oxlint } from '../src'
-import { effectiveRules } from './helpers/effective-config'
-import { createNativeProject, lintNativeProject, PACKAGE_ENTRY_URL } from './helpers/native-oxlint'
+import type { Rules } from '../src/index.ts'
+import { oxlint } from '../src/index.ts'
+import { effectiveRules } from './helpers/effective-config.ts'
+import { createNativeProject, lintNativeProject, PACKAGE_ENTRY_URL } from './helpers/native-oxlint.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { RuleConfig, Rules } from '../src'
-import { oxlint } from '../src'
-import { conditions, rules as inventory } from '../src/oxlint/rules'
-import { configSource, effectiveRules } from './helpers/effective-config'
-import { createNativeProject, lintNativeProject, ruleIdsFor as diagnosticsFor } from './helpers/native-oxlint'
+import type { RuleConfig, Rules } from '../src/index.ts'
+import { oxlint } from '../src/index.ts'
+import { conditions, rules as inventory } from '../src/oxlint/rules.ts'
+import { configSource, effectiveRules } from './helpers/effective-config.ts'
+import { createNativeProject, lintNativeProject, ruleIdsFor as diagnosticsFor } from './helpers/native-oxlint.ts'
 
 const FRAMEWORK_PREFIXES = ['jsx-a11y/', 'react/', 'react-perf/', 'nextjs/']
 const FRAMEWORK_DIAGNOSTIC_PREFIXES = ['jsx-a11y/', 'react/', 'react-perf/', 'next/']

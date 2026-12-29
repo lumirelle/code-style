@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { summarize, summarizePairedDelta } from './stats'
+import { summarize, summarizePairedDelta } from './stats.ts'
 
 describe('benchmark summary statistics', () => {
   it('computes the median, nearest-rank p95, range and count for six samples', () => {

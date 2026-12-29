@@ -30,7 +30,7 @@ The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the l
 1. Install `@lumirelle/code-style` and the referenced type packages you need:
 
    ```sh
-   nub add -D @lumirelle/code-style
+   aube add -D @lumirelle/code-style
    # Or use pnpm
    pnpm add -D @lumirelle/code-style
    # Or use npm
@@ -39,7 +39,7 @@ The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the l
 
    # Referenced types
    # For example, if you are building a Node.js package:
-   nub add -D @types/node
+   aube add -D @types/node
    # ...Or else
    ```
 

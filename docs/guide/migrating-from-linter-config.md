@@ -32,13 +32,13 @@ Remove the old plugin bundles and install `@lumirelle/code-style` with its requi
 `oxlint >=1.98.0` and `oxfmt >=0.64.0`. Remove ESLint only if no other part of your project uses it.
 
 ```sh
-nub remove -D @lumirelle/linter-plugins-eslint @lumirelle/linter-plugins-oxlint eslint
-nub add -D @lumirelle/code-style oxlint oxfmt
+aube remove -D @lumirelle/linter-plugins-eslint @lumirelle/linter-plugins-oxlint eslint
+aube add -D @lumirelle/code-style oxlint oxfmt
 
 # For type-aware linting, install one backend.
-nub add -D tsrs
+aube add -D tsrs
 # Or use oxlint-tsgolint
-nub add -D oxlint-tsgolint
+aube add -D oxlint-tsgolint
 ```
 
 If you use pnpm, run `pnpm remove` and `pnpm add` with the same package names. For npm,

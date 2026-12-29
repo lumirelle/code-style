@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { lintNativeWorkspace, nativeBackendEnvironment } from '../../packages/config/test/helpers/native-oxlint'
-import { lintStackExample } from '../../playground/stack-harness'
-import { loadStackConfig, resolveStackExample } from '../../playground/stacks'
-import { isJsonObject, parseJsonChecked } from '../../scripts/json'
+import { lintNativeWorkspace, nativeBackendEnvironment } from '../../packages/config/test/helpers/native-oxlint.ts'
+import { lintStackExample } from '../../playground/stack-harness.ts'
+import { loadStackConfig, resolveStackExample } from '../../playground/stacks.ts'
+import { isJsonObject, parseJsonChecked } from '../../scripts/json.ts'
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'stacks')
 const TSRS_ENV = nativeBackendEnvironment('tsrs')
@@ -21,7 +21,6 @@ function diagnosticsFor(result: { diagnostics: { file: string; ruleId: string }[
 interface StackJson {
   type?: string
   private?: boolean
-  workspaces?: string[]
   dependencies?: Record<string, string>
   devDependencies?: Record<string, string>
   files?: string[]
@@ -170,7 +169,7 @@ describe('the monorepo Stack example', () => {
     const rootConfig = readFileSync(join(example.directory, 'oxlint.config.ts'), 'utf8')
 
     expect(manifest.private).toBe(true)
-    expect(manifest.workspaces).toStrictEqual(['packages/*'])
+    expect(readFileSync(join(example.directory, 'aube-workspace.yaml'), 'utf8')).toContain("  - 'packages/*'")
     expect(manifest.devDependencies?.jest).toBeDefined()
     expect(manifest.devDependencies?.vitest).toBeDefined()
     expect(rootConfig).toMatch(/typeAware:\s*true/u)

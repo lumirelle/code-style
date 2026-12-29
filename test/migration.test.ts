@@ -7,8 +7,8 @@ import {
   nativeBackendEnvironment,
   PACKAGE_ENTRY_URL,
   runNativeOxlint,
-} from '../packages/config/test/helpers/native-oxlint'
-import { isJsonObject, parseJsonChecked } from '../scripts/json'
+} from '../packages/config/test/helpers/native-oxlint.ts'
+import { isJsonObject, parseJsonChecked } from '../scripts/json.ts'
 
 const MIGRATION = readFileSync(
   join(import.meta.dirname, '..', 'docs', 'guide', 'migrating-from-linter-config.md'),

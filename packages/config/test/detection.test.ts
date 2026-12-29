@@ -4,11 +4,15 @@ import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 import type { OxlintConfig } from 'oxlint'
 import { describe, expect, it } from 'vitest'
-import { isJsonObject } from '../../../scripts/json'
-import type { BlockName, Rules } from '../src'
-import { parseOxlintConfigJson } from './helpers/effective-config'
-import { lintNativeWorkspace, PACKAGE_ENTRY_URL, writeWorkspaceFile as writeFixtureFile } from './helpers/native-oxlint'
-import { scratchDirectory } from './helpers/oxlint-binary'
+import { isJsonObject } from '../../../scripts/json.ts'
+import type { BlockName, Rules } from '../src/index.ts'
+import { parseOxlintConfigJson } from './helpers/effective-config.ts'
+import {
+  lintNativeWorkspace,
+  PACKAGE_ENTRY_URL,
+  writeWorkspaceFile as writeFixtureFile,
+} from './helpers/native-oxlint.ts'
+import { scratchDirectory } from './helpers/oxlint-binary.ts'
 
 const BLOCK_ORDER: BlockName[] = ['javascript', 'typescript', 'jsx', 'react', 'nextjs', 'vue', 'node', 'jest', 'vitest']
 

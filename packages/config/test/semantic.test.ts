@@ -1,18 +1,18 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import type { Rules } from '../src'
-import { oxlint } from '../src'
-import { conditions, rules as inventory } from '../src/oxlint/rules'
-import { configSource, effectiveRules } from './helpers/effective-config'
-import type { NativeBackend } from './helpers/native-oxlint'
+import type { Rules } from '../src/index.ts'
+import { oxlint } from '../src/index.ts'
+import { conditions, rules as inventory } from '../src/oxlint/rules.ts'
+import { configSource, effectiveRules } from './helpers/effective-config.ts'
+import type { NativeBackend } from './helpers/native-oxlint.ts'
 import {
   createNativeProject,
   lintNativeProject,
   lintNativeWorkspace,
   nativeBackendEnvironment,
   writeWorkspaceFile,
-} from './helpers/native-oxlint'
-import { scratchDirectory } from './helpers/oxlint-binary'
+} from './helpers/native-oxlint.ts'
+import { scratchDirectory } from './helpers/oxlint-binary.ts'
 
 const BACKENDS: readonly NativeBackend[] = ['tsrs', 'oxlint-tsgolint']
 

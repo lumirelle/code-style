@@ -2,9 +2,9 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { lintStackExample } from '../../playground/stack-harness'
-import { listStackExamples, loadStackConfig, STACK_NAMES } from '../../playground/stacks'
-import { isJsonObject, parseJsonChecked } from '../../scripts/json'
+import { lintStackExample } from '../../playground/stack-harness.ts'
+import { listStackExamples, loadStackConfig, STACK_NAMES } from '../../playground/stacks.ts'
+import { isJsonObject, parseJsonChecked } from '../../scripts/json.ts'
 
 const EXAMPLES = await listStackExamples()
 

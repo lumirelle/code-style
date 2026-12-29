@@ -2,8 +2,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { lintStackExample, runCleanStackGate } from '../../playground/stack-harness'
-import { createStackCatalog, loadStackConfig } from '../../playground/stacks'
+import { lintStackExample, runCleanStackGate } from '../../playground/stack-harness.ts'
+import { createStackCatalog, loadStackConfig } from '../../playground/stacks.ts'
 
 const created: string[] = []
 

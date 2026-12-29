@@ -20,7 +20,7 @@ This package requires `oxlint >=1.98.0` and `oxfmt >=0.64.0`. The TypeScript con
 optional `typescript >=7.1.0`.
 
 ```sh
-nub add -D @lumirelle/code-style oxlint oxfmt
+aube add -D @lumirelle/code-style oxlint oxfmt
 # Or use pnpm
 pnpm add -D @lumirelle/code-style oxlint oxfmt
 # Or use npm
@@ -46,7 +46,7 @@ To use type-aware linting, install `tsrs` (recommended) or `oxlint-tsgolint`
 and enable `typeAware` in the root config:
 
 ```sh
-nub add -D tsrs
+aube add -D tsrs
 # Or use pnpm
 pnpm add -D tsrs
 # Or use npm
@@ -190,8 +190,8 @@ The standalone `@lumirelle/tsconfig` package has been merged into `@lumirelle/co
 Replace the dependency:
 
 ```sh
-nub remove -D @lumirelle/tsconfig
-nub add -D @lumirelle/code-style
+aube remove -D @lumirelle/tsconfig
+aube add -D @lumirelle/code-style
 ```
 
 If you use pnpm, run `pnpm remove` and `pnpm add` with the same package names. For npm, use

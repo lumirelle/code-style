@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { increment } from './counter'
+import { increment } from './counter.ts'
 
 describe('counter helper', () => {
   it('adds the default step to the current value', () => {

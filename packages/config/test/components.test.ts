@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { oxlint } from '../src'
-import { configSource, effectiveGlobals, effectiveRules } from './helpers/effective-config'
-import { createNativeProject, lintNativeProject } from './helpers/native-oxlint'
+import { oxlint } from '../src/index.ts'
+import { configSource, effectiveGlobals, effectiveRules } from './helpers/effective-config.ts'
+import { createNativeProject, lintNativeProject } from './helpers/native-oxlint.ts'
 
 function diagnosticsFor(
   result: { diagnostics: { file: string; ruleId: string; line: number }[] },

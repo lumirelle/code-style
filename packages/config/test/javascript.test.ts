@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import type { Rules } from '../src'
-import { base, conditions, rules as inventory } from '../src/oxlint/rules'
-import { effectiveRules, resolveConsumerConfig } from './helpers/effective-config'
-import { createNativeProject, lintNativeProject, PACKAGE_ENTRY_URL } from './helpers/native-oxlint'
+import type { Rules } from '../src/index.ts'
+import { base, conditions, rules as inventory } from '../src/oxlint/rules.ts'
+import { effectiveRules, resolveConsumerConfig } from './helpers/effective-config.ts'
+import { createNativeProject, lintNativeProject, PACKAGE_ENTRY_URL } from './helpers/native-oxlint.ts'
 
 const COMMONJS_MANIFEST = { name: 'native-consumer', private: true, type: 'commonjs' }
 const PATH_CONCAT_SOURCE = ['const base = `$', '{__dirname}/file`\nmodule.exports = { base }\n'].join('')

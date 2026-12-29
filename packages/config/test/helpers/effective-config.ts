@@ -2,9 +2,9 @@ import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import { minimatch } from 'minimatch'
 import type { OxlintConfig } from 'oxlint'
-import { isJsonObject, parseJsonChecked } from '../../../../scripts/json'
-import type { Rules } from '../../src'
-import { createNativeProject, DEFAULT_MANIFEST, PACKAGE_ENTRY_URL } from './native-oxlint'
+import { isJsonObject, parseJsonChecked } from '../../../../scripts/json.ts'
+import type { Rules } from '../../src/index.ts'
+import { createNativeProject, DEFAULT_MANIFEST, PACKAGE_ENTRY_URL } from './native-oxlint.ts'
 
 function isOxlintConfig(value: unknown): value is OxlintConfig {
   return isJsonObject(value)

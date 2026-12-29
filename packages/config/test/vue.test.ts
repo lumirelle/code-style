@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import type { Rules } from '../src'
-import { conditions, rules as inventory } from '../src/oxlint/rules'
+import type { Rules } from '../src/index.ts'
+import { conditions, rules as inventory } from '../src/oxlint/rules.ts'
 import {
   asRules,
   configSource,
   effectiveGlobals,
   effectiveRules,
   resolveConsumerConfig,
-} from './helpers/effective-config'
+} from './helpers/effective-config.ts'
 import {
   createNativeProject,
   lintNativeProject,
   PACKAGE_ENTRY_URL,
   ruleIdsFor as diagnosticsFor,
-} from './helpers/native-oxlint'
+} from './helpers/native-oxlint.ts'
 
 const VUE_RULES: Rules = asRules(inventory.vue)
 const VUE_SCRIPT_SETUP_RULES: Rules = asRules(conditions.vue.javascriptScriptSetup.rules)

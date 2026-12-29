@@ -1,10 +1,10 @@
 import type { FlatConfigItem } from 'oxlint-flat-config'
 import { globalIgnores } from 'oxlint-flat-config'
-import { resolveIgnores } from '../ignores'
-import { jsxA11yOptions, moduleOptions, resolveActivation } from './activation'
-import type { PackageManifest } from './project'
-import { base, conditions, rules as inventory } from './rules'
-import type { BlockName, ModuleOptions, OxlintOptions, RuleConfig, Rules } from './types'
+import { resolveIgnores } from '../ignores.ts'
+import { jsxA11yOptions, moduleOptions, resolveActivation } from './activation.ts'
+import type { PackageManifest } from './project.ts'
+import { base, conditions, rules as inventory } from './rules.ts'
+import type { BlockName, ModuleOptions, OxlintOptions, RuleConfig, Rules } from './types.ts'
 
 const PROGRAM_FILES = ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue,svelte,astro}']
 const JS_FILES = ['**/*.{js,jsx,mjs,cjs}']

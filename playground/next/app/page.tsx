@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import Card from './components/Card'
+import Card from './components/Card.tsx'
 
 export const metadata: Metadata = { title: 'Next example' }
 export const revalidate = 60

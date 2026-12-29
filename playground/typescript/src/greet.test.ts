@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { greet } from './greet'
+import { greet } from './greet.ts'
 
 describe('greet function', () => {
   it('greets a person by name', () => {

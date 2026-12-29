@@ -2,16 +2,16 @@ import { mkdirSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import process from 'node:process'
 import { describe, expect, it } from 'vitest'
-import { configSource } from './helpers/effective-config'
-import type { NativeBackend } from './helpers/native-oxlint'
+import { configSource } from './helpers/effective-config.ts'
+import type { NativeBackend } from './helpers/native-oxlint.ts'
 import {
   createNativeProject,
   lintNativeProject,
   nativeBackendEnvironment,
   runNativeOxlint,
   ruleIdsFor,
-} from './helpers/native-oxlint'
-import { scratchDirectory } from './helpers/oxlint-binary'
+} from './helpers/native-oxlint.ts'
+import { scratchDirectory } from './helpers/oxlint-binary.ts'
 
 const BACKENDS: readonly NativeBackend[] = ['tsrs', 'oxlint-tsgolint']
 

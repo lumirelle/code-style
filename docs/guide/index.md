@@ -15,7 +15,7 @@ optional `typescript >=7.1.0`.
 Install the package, Oxlint, and Oxfmt as development dependencies:
 
 ```sh
-nub add -D @lumirelle/code-style oxlint oxfmt
+aube add -D @lumirelle/code-style oxlint oxfmt
 # Or use pnpm
 pnpm add -D @lumirelle/code-style oxlint oxfmt
 # Or use npm

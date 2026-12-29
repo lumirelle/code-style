@@ -9,8 +9,8 @@ your dependency and `extends` paths together.
 Replace `@lumirelle/tsconfig` with `@lumirelle/code-style`:
 
 ```sh
-nub remove -D @lumirelle/tsconfig
-nub add -D @lumirelle/code-style
+aube remove -D @lumirelle/tsconfig
+aube add -D @lumirelle/code-style
 ```
 
 If you use pnpm, run `pnpm remove` and `pnpm add` with the same package names. For npm, use

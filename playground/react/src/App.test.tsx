@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals'
-import App from './App'
+import App from './App.tsx'
 
 describe('app component', () => {
   it('is a component', () => {

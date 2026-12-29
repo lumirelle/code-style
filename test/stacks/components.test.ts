@@ -1,8 +1,8 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { lintNativeWorkspace } from '../../packages/config/test/helpers/native-oxlint'
-import { lintStackExample } from '../../playground/stack-harness'
-import { resolveStackExample } from '../../playground/stacks'
+import { lintNativeWorkspace } from '../../packages/config/test/helpers/native-oxlint.ts'
+import { lintStackExample } from '../../playground/stack-harness.ts'
+import { resolveStackExample } from '../../playground/stacks.ts'
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'stacks')
 

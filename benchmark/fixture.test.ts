@@ -2,8 +2,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { createCorpus } from './corpus'
-import { assertNoInheritedConfigs, createCorpusFixture, findInheritedConfig, resolveBuiltProject } from './fixture'
+import { createCorpus } from './corpus.ts'
+import { assertNoInheritedConfigs, createCorpusFixture, findInheritedConfig, resolveBuiltProject } from './fixture.ts'
 
 const temporaryDirectories: string[] = []
 

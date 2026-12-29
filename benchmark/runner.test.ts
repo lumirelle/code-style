@@ -3,9 +3,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
 import { describe, expect, it } from 'vitest'
-import { writeEvidenceDocument } from './evidence'
-import { runBenchmark } from './runner'
-import { ARM_NAMES } from './schedule'
+import { writeEvidenceDocument } from './evidence.ts'
+import { runBenchmark } from './runner.ts'
+import { ARM_NAMES } from './schedule.ts'
 
 describe('benchmark smoke run and evidence document', () => {
   it('runs all three arms with fresh and warm validation on the reduced smoke corpus', () => {

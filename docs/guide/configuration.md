@@ -6,7 +6,7 @@
 dependencies:
 
 ```sh
-nub add -D @lumirelle/code-style oxlint oxfmt
+aube add -D @lumirelle/code-style oxlint oxfmt
 # Or use pnpm
 pnpm add -D @lumirelle/code-style oxlint oxfmt
 # Or use npm
@@ -17,7 +17,7 @@ If you want [type-aware linting](./type-aware.md), you should also install `tsrs
 `oxlint-tsgolint`.
 
 ```sh
-nub add -D tsrs
+aube add -D tsrs
 # Or use pnpm
 pnpm add -D tsrs
 # Or use npm

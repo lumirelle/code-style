@@ -1,7 +1,7 @@
 import type { OxfmtConfig } from 'oxfmt'
 import { defineConfig } from 'oxfmt'
-import type { IgnorePatterns } from '../ignores'
-import { resolveIgnores } from '../ignores'
+import type { IgnorePatterns } from '../ignores.ts'
+import { resolveIgnores } from '../ignores.ts'
 
 // Key remapping preserves known properties alongside Oxfmt's string index signature.
 export type OxfmtOptions = {

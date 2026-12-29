@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { effectiveRules } from '../../packages/config/test/helpers/effective-config'
-import { createNativeProject, lintNativeProject } from '../../packages/config/test/helpers/native-oxlint'
-import { loadStackConfig, resolveStackExample } from '../../playground/stacks'
+import { effectiveRules } from '../../packages/config/test/helpers/effective-config.ts'
+import { createNativeProject, lintNativeProject } from '../../packages/config/test/helpers/native-oxlint.ts'
+import { loadStackConfig, resolveStackExample } from '../../playground/stacks.ts'
 
 function ruleIdsFor(diagnostics: { file: string; ruleId: string }[], file: string, prefix?: string): string[] {
   return diagnostics

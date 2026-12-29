@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateOxlintResult } from './validation'
+import { validateOxlintResult } from './validation.ts'
 
 const context = { arm: 'project', phase: 'fresh', round: 0, expectedFiles: 1000 }
 

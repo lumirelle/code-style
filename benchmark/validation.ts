@@ -1,5 +1,5 @@
-import type { OxlintProcessResult } from '../scripts/oxlint-report'
-import { parseOxlintReportJson } from '../scripts/oxlint-report'
+import type { OxlintProcessResult } from '../scripts/oxlint-report.ts'
+import { parseOxlintReportJson } from '../scripts/oxlint-report.ts'
 
 export interface ValidationContext {
   arm: string

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { oxlint } from '../src'
-import { effectiveGlobals, effectiveRules } from './helpers/effective-config'
-import { createNativeProject, lintNativeProject, PACKAGE_ENTRY_URL } from './helpers/native-oxlint'
+import { oxlint } from '../src/index.ts'
+import { effectiveGlobals, effectiveRules } from './helpers/effective-config.ts'
+import { createNativeProject, lintNativeProject, PACKAGE_ENTRY_URL } from './helpers/native-oxlint.ts'
 
 const VUE_MACRO_GLOBALS = {
   defineProps: 'readonly',

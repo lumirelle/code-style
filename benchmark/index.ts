@@ -1,9 +1,9 @@
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
-import { writeEvidenceDocument } from './evidence'
-import { runBenchmark } from './runner'
-import type { BenchmarkEvidence } from './runner'
-import { ARM_NAMES } from './schedule'
+import { writeEvidenceDocument } from './evidence.ts'
+import { runBenchmark } from './runner.ts'
+import type { BenchmarkEvidence } from './runner.ts'
+import { ARM_NAMES } from './schedule.ts'
 
 const USAGE = `Usage: mise run benchmark [--smoke] [--output <path>]
 

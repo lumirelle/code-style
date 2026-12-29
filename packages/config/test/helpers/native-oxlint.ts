@@ -4,10 +4,10 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
-import type { OxlintProcessResult } from '../../../../scripts/oxlint-report'
-import { normalizeOxlintReport, parseOxlintReportJson } from '../../../../scripts/oxlint-report'
-import { OXLINT_BIN, PACKAGE_ENTRY_PATH } from '../../../../scripts/tooling'
-import { scratchDirectory } from './oxlint-binary'
+import type { OxlintProcessResult } from '../../../../scripts/oxlint-report.ts'
+import { normalizeOxlintReport, parseOxlintReportJson } from '../../../../scripts/oxlint-report.ts'
+import { OXLINT_BIN, PACKAGE_ENTRY_PATH } from '../../../../scripts/tooling.ts'
+import { scratchDirectory } from './oxlint-binary.ts'
 
 /** The built public Root entry consumed by external fixtures through the package contract. */
 export const PACKAGE_ENTRY_URL = pathToFileURL(PACKAGE_ENTRY_PATH).href

@@ -6,7 +6,7 @@ import { dirname, isAbsolute, join } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { afterAll, describe, expect, it } from 'vitest'
-import { isJsonObject, parseJsonChecked } from '../../../scripts/json'
+import { isJsonObject, parseJsonChecked } from '../../../scripts/json.ts'
 
 const PACKAGE_ROOT = fileURLToPath(new URL('../', import.meta.url))
 
@@ -26,15 +26,15 @@ const OXLINT_VERSION = oxlintPackage.version
 
 const scratch = mkdtempSync(join(tmpdir(), 'lumirelle-packed-'))
 
-function runNub(args: string[], cwd: string): string {
-  const command = ['nub', ...args].map((part) => `"${part.replaceAll('"', String.raw`\"`)}"`).join(' ')
+function runAube(args: string[], cwd: string): string {
+  const command = ['aube', ...args].map((part) => `"${part.replaceAll('"', String.raw`\"`)}"`).join(' ')
   const result = spawnSync(command, {
     cwd,
     encoding: 'utf8',
     shell: true,
   })
   if (result.status !== 0) {
-    throw new Error(`nub ${args.join(' ')} failed: ${result.stderr}${result.stdout}`)
+    throw new Error(`aube ${args.join(' ')} failed: ${result.stderr}${result.stdout}`)
   }
   return result.stdout
 }
@@ -86,10 +86,10 @@ function isPublishReport(value: unknown): value is PublishReport {
   )
 }
 
-function packWithNub(): string {
+function packWithAube(): string {
   const destination = join(scratch, 'pack')
   mkdirSync(destination, { recursive: true })
-  const stdout = runNub(['pack', '--json', '--pack-destination', destination], PACKAGE_ROOT)
+  const stdout = runAube(['pack', '--json', '--pack-destination', destination], PACKAGE_ROOT)
   const report = parseJsonChecked(stdout.slice(stdout.indexOf('[')), isPackReport)
   const filename = report[0]!.filename
   return isAbsolute(filename) ? filename : join(destination, filename)
@@ -101,7 +101,7 @@ describe('the packed package artifact', () => {
   })
 
   it('installs the tarball and runs both tools from a consumer at the Oxfmt peer minimum', () => {
-    const tarball = packWithNub()
+    const tarball = packWithAube()
     const packed = packedManifestFromTarball(tarball)
 
     const dependencyFields = [packed.dependencies, packed.peerDependencies, packed.devDependencies].filter(
@@ -134,7 +134,8 @@ describe('the packed package artifact', () => {
         2,
       ),
     )
-    runNub(['install', '--prefer-offline', '--ignore-scripts', '--minimum-release-age=0', '--dir', consumer], consumer)
+    writeFileSync(join(consumer, '.npmrc'), 'minimum-release-age=0\n')
+    runAube(['install', '--prefer-offline', '--ignore-scripts', '--dir', consumer], consumer)
 
     const consumerRequire = createRequire(join(consumer, 'package.json'))
     const consumerBin = (tool: 'oxlint' | 'oxfmt') =>
@@ -175,10 +176,10 @@ export default oxfmt()
     expect(report.diagnostics.map((diagnostic) => [diagnostic.filename, diagnostic.code])).toStrictEqual([
       ['src/bad.js', 'eslint(no-debugger)'],
     ])
-  }, 30_000)
+  }, 90_000)
 
-  it('publishes the resolved manifest through nub publish --dry-run', () => {
-    const stdout = runNub(['publish', '--dry-run', '--no-git-checks', '--ignore-scripts', '--json'], PACKAGE_ROOT)
+  it('publishes the resolved manifest through aube publish --dry-run', () => {
+    const stdout = runAube(['publish', '--dry-run', '--no-git-checks', '--ignore-scripts', '--json'], PACKAGE_ROOT)
     const report = parseJsonChecked(stdout, isPublishReport)
     expect(report.name).toBe('@lumirelle/code-style')
     expect(report.status).toBe('dry-run')

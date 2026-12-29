@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import Page from './page'
+import Page from './page.tsx'
 
 describe('page component', () => {
   it('is a component', () => {

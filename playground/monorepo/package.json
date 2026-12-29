@@ -1,9 +1,6 @@
 {
   "name": "@lumirelle/example-monorepo",
   "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
   "type": "module",
   "devDependencies": {
     "@jest/globals": "catalog:test",
