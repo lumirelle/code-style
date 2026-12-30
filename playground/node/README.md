@@ -1,11 +1,8 @@
 # Node.js
 
-The factory enables Node.js rules by default. [`src/cli.js`](./src/cli.js) calls the helper
-in [`src/format.js`](./src/format.js), which imports `join` from `node:path`.
+The factory enables Node.js rules by default. [`src/cli.js`](./src/cli.js) calls the helper in [`src/format.js`](./src/format.js), which imports `join` from `node:path`.
 
-The factory also enables Jest rules for [`src/format.test.js`](./src/format.test.js) because
-`package.json` lists `jest` as a direct dependency. The [config](./oxlint.config.ts) needs
-no explicit options.
+The factory also enables Jest rules for [`src/format.test.js`](./src/format.test.js) because `package.json` lists `jest` as a direct dependency. The [config](./oxlint.config.ts) needs no explicit options.
 
 ## Running the Example
 
@@ -16,5 +13,4 @@ mise run play node
 mise run //playground/node:test
 ```
 
-The [test fixture](../../test/fixtures/stacks/node-jest) shows how Oxlint reports a Node.js
-rule violation and a skipped Jest test.
+The [test fixture](../../test/fixtures/stacks/node-jest) shows how Oxlint reports a Node.js rule violation and a skipped Jest test.

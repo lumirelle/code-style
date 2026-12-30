@@ -1,7 +1,6 @@
 # TypeScript Config
 
-`@lumirelle/code-style` provides shared `tsconfig.json` fragments for TypeScript, Vue and React
-projects through subpath exports.
+`@lumirelle/code-style` provides shared `tsconfig.json` fragments for TypeScript, Vue and React projects through subpath exports.
 
 > [!NOTE]
 > The TypeScript configs require `typescript >=7.1.0`.
@@ -14,16 +13,13 @@ For TypeScript projects.
 
 ### `@lumirelle/code-style/vue`
 
-For Vue projects. Sets `jsx` to `preserve`, `jsxImportSource` to `vue`, limits `lib` to
-`ES2022` and `DOM`, and configures `@vue/content-mapper` for `.vue` files and VitePress `.vue.md`
-files. Run TypeScript or `tsrs` with `--runExternalCode` to enable the content mapper.
+For Vue projects. Sets `jsx` to `preserve`, `jsxImportSource` to `vue`, limits `lib` to `ES2022` and `DOM`, and configures `@vue/content-mapper` for `.vue` files and VitePress `.vue.md` files. Run TypeScript or `tsrs` with `--runExternalCode` to enable the content mapper.
 
 ### `@lumirelle/code-style/react`
 
 For React projects. Sets `jsx` to `react-jsx` and limits `lib` to `ES2022` and `DOM`.
 
-The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the language level to
-**ES2022** to [align with Vite's default build target](https://vite.dev/config/build-options.html#build-target).
+The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the language level to **ES2022** to [align with Vite's default build target](https://vite.dev/config/build-options.html#build-target).
 
 ## Usage
 
@@ -51,8 +47,7 @@ The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the l
    }
    ```
 
-   Use `@lumirelle/code-style/vue` for Vue applications and `@lumirelle/code-style/react` for React
-   applications.
+   Use `@lumirelle/code-style/vue` for Vue applications and `@lumirelle/code-style/react` for React applications.
 
 3. Choose the example closest to your project:
 
@@ -65,8 +60,7 @@ The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the l
 
 ## Migrating from `@lumirelle/tsconfig`
 
-If you are upgrading from `@lumirelle/tsconfig`, see
-[Migrating from `@lumirelle/tsconfig`](./migrating-from-tsconfig.md).
+If you are upgrading from `@lumirelle/tsconfig`, see [Migrating from `@lumirelle/tsconfig`](./migrating-from-tsconfig.md).
 
 ## Real-World Examples
 

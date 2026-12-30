@@ -1,7 +1,6 @@
 # Playground
 
-Choose an example that matches your project. Each directory includes an `oxlint.config.ts`
-you can adapt and a `package.json` that shows which dependencies enable each set of rules.
+Choose an example that matches your project. Each directory includes an `oxlint.config.ts` you can adapt and a `package.json` that shows which dependencies enable each set of rules.
 
 | Example                              | What to Look For                                                           |
 | ------------------------------------ | -------------------------------------------------------------------------- |
@@ -24,8 +23,7 @@ mise run play       # Lint all examples
 mise run play react # Lint the React example
 ```
 
-The task builds `@lumirelle/code-style` and the monorepo's package declarations before
-running Oxlint from each example's directory. It treats warnings as errors.
+The task builds `@lumirelle/code-style` and the monorepo's package declarations before running Oxlint from each example's directory. It treats warnings as errors.
 
 To see which mistakes the rules catch, browse the [test fixtures](../test/fixtures/stacks/).
 The examples themselves should pass without warnings or errors.

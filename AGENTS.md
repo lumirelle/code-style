@@ -10,8 +10,7 @@ Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `
 
 ### Domain Docs
 
-Single-context: root `GLOSSARY.md` and any future ADRs under `docs/adr/`. The historical ADRs were
-retired at the native cutover; Git retains history. See `docs/agents/domain.md`.
+Single-context: root `GLOSSARY.md` and any future ADRs under `docs/adr/`. The historical ADRs were retired at the native cutover; Git retains history. See `docs/agents/domain.md`.
 
 ### Language
 

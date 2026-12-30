@@ -16,8 +16,7 @@ Lumirelle's opinionated code style configuration for Oxlint, Oxfmt and TypeScrip
 
 ## Install
 
-This package requires `oxlint >=1.98.0` and `oxfmt >=0.64.0`. The TypeScript configs require
-optional `typescript >=7.1.0`.
+This package requires `oxlint >=1.98.0` and `oxfmt >=0.64.0`. The TypeScript configs require optional `typescript >=7.1.0`.
 
 ```sh
 aube add -D @lumirelle/code-style oxlint oxfmt
@@ -42,8 +41,7 @@ export default oxlint()
 
 Run `oxlint` or `oxlint --fix` from the project root.
 
-To use type-aware linting, install `tsrs` (recommended) or `oxlint-tsgolint`
-and enable `typeAware` in the root config:
+To use type-aware linting, install `tsrs` (recommended) or `oxlint-tsgolint` and enable `typeAware` in the root config:
 
 ```sh
 aube add -D tsrs
@@ -87,15 +85,11 @@ Extend one of the shared TypeScript configs from your `tsconfig.json`:
 }
 ```
 
-See [TypeScript Configuration](#typescript-configuration), the
-[examples](https://github.com/lumirelle/code-style/tree/main/packages/config/examples), and the
-[TypeScript Config guide][docs-typescript].
+See [TypeScript Configuration](#typescript-configuration), the [examples](https://github.com/lumirelle/code-style/tree/main/packages/config/examples), and the [TypeScript Config guide][docs-typescript].
 
 ## Oxlint Configuration
 
-The factory looks for the nearest `package.json` starting in the directory that contains
-`oxlint.config.ts`. It enables rules based on the packages listed in `dependencies` and
-`devDependencies`:
+The factory looks for the nearest `package.json` starting in the directory that contains `oxlint.config.ts`. It enables rules based on the packages listed in `dependencies` and `devDependencies`:
 
 | Rules                       | Option       | When the Factory Enables the Rules                                     |
 | --------------------------- | ------------ | ---------------------------------------------------------------------- |
@@ -110,31 +104,22 @@ The factory looks for the nearest `package.json` starting in the directory that 
 | Jest                        | `jest`       | When `package.json` lists `jest`                                       |
 | Vitest                      | `vitest`     | When `package.json` lists `vitest`                                     |
 
-To override detection, set the corresponding option to `true` or pass an options object to enable
-the rules. Set it to `false` to disable them. You can customize JavaScript rules but cannot disable
-the entire set.
+To override detection, set the corresponding option to `true` or pass an options object to enable the rules. Set it to `false` to disable them. You can customize JavaScript rules but cannot disable the entire set.
 
 See the [configuration guide][docs-configuration] for file patterns, ignores, and overrides.
-The [components guide][docs-components] explains which parts of Vue, Svelte, and Astro files
-Oxlint checks. For workspace and editor setup, see [CLI and Editors][docs-usage].
-If you're upgrading from the previous major version (`@lumirelle/linter-config@0.1.x`), start with
-[Migrating from `@lumirelle/linter-config`][docs-migration].
+The [components guide][docs-components] explains which parts of Vue, Svelte, and Astro files Oxlint checks. For workspace and editor setup, see [CLI and Editors][docs-usage].
+If you're upgrading from the previous major version (`@lumirelle/linter-config@0.1.x`), start with [Migrating from `@lumirelle/linter-config`][docs-migration].
 
 ### Type-Aware Linting
 
-`typeAware` and `typeCheck` are root-only options. [Oxlint reports an error][oxlint-nested] if either
-is set in a nested config, even when set to `false`.
+`typeAware` and `typeCheck` are root-only options. [Oxlint reports an error][oxlint-nested] if either is set in a nested config, even when set to `false`.
 
-If you use this package in a nested config, you must to use this package in the root config too: Some rules are
-dynamically enabled/disabled based on the type aware linting status, the config factor
-of this package records the type-aware setting on `globalThis` in Oxlint's JavaScript runtime. Oxlint must load
-the root config first so nested configs can select the same rules.
+If you use this package in a nested config, you must to use this package in the root config too: Some rules are dynamically enabled/disabled based on the type aware linting status, the config factor of this package records the type-aware setting on `globalThis` in Oxlint's JavaScript runtime.
+Oxlint must load the root config first so nested configs can select the same rules.
 
 ### Composition and Overrides
 
-Use `overrides` to change individual rules. The factory returns a
-[Composer](https://github.com/liangmiQwQ/oxlint-flat-config/tree/main/packages/composer)
-so you can edit a named block or append rules for specific files:
+Use `overrides` to change individual rules. The factory returns a [Composer](https://github.com/liangmiQwQ/oxlint-flat-config/tree/main/packages/composer) so you can edit a named block or append rules for specific files:
 
 ```ts
 // oxlint.config.ts
@@ -154,8 +139,7 @@ export default oxlint({
 
 ### Examples
 
-The [playground][playground] includes nine examples, from a JavaScript project to a monorepo
-that uses both Jest and Vitest. Run these commands from the repository root:
+The [playground][playground] includes nine examples, from a JavaScript project to a monorepo that uses both Jest and Vitest. Run these commands from the repository root:
 
 ```sh
 mise run play       # Lint all examples
@@ -167,8 +151,7 @@ mise run play react # Lint the React example
 The factory is just a wrapper with some default options setup for `defineConfig` of `oxfmt`.
 
 See the [configuration guide][docs-configuration] for file patterns, ignores, and overrides.
-The [components guide][docs-components] explains which parts of Vue, Svelte, and Astro files
-Oxlint checks. For workspace and editor setup, see [CLI and Editors][docs-usage].
+The [components guide][docs-components] explains which parts of Vue, Svelte, and Astro files Oxlint checks. For workspace and editor setup, see [CLI and Editors][docs-usage].
 
 ## TypeScript Configuration
 
@@ -178,11 +161,9 @@ Oxlint checks. For workspace and editor setup, see [CLI and Editors][docs-usage]
 | `@lumirelle/code-style/vue`   | Vue applications built with Vite   | Sets `jsx` to `preserve`, `jsxImportSource` to `vue`, limits `lib` to `ES2022` and `DOM`, and configures `@vue/content-mapper` for `.vue` and VitePress `.vue.md` files. |
 | `@lumirelle/code-style/react` | React applications built with Vite | Sets `jsx` to `react-jsx` and limits `lib` to `ES2022` and `DOM`.                                                                                                        |
 
-The `vue` and `react` configs assume [Vite](https://vitejs.dev/) to build applications, so they
-align the language level with [Vite's default build target](https://vite.dev/config/build-options.html#build-target).
+The `vue` and `react` configs assume [Vite](https://vitejs.dev/) to build applications, so they align the language level with [Vite's default build target](https://vite.dev/config/build-options.html#build-target).
 
-The `vue` config enables `@vue/content-mapper` for `.vue` files. Run `tsc` or `tsrs` with
-`--runExternalCode` to enable content mappers.
+The `vue` config enables `@vue/content-mapper` for `.vue` files. Run `tsc` or `tsrs` with `--runExternalCode` to enable content mappers.
 
 ### Migrating from `@lumirelle/tsconfig`
 
@@ -194,8 +175,7 @@ aube remove -D @lumirelle/tsconfig
 aube add -D @lumirelle/code-style
 ```
 
-If you use pnpm, run `pnpm remove` and `pnpm add` with the same package names. For npm, use
-`npm uninstall` and `npm install`.
+If you use pnpm, run `pnpm remove` and `pnpm add` with the same package names. For npm, use `npm uninstall` and `npm install`.
 
 Then update each `extends` field:
 
@@ -205,17 +185,14 @@ Then update each `extends` field:
 | `@lumirelle/tsconfig/vue`   | `@lumirelle/code-style/vue`   |
 | `@lumirelle/tsconfig/react` | `@lumirelle/code-style/react` |
 
-Keep the rest of each `tsconfig.json`, such as `compilerOptions`, `include`, `exclude` and project
-references. See [Migrating from `@lumirelle/tsconfig`][docs-migration-tsconfig] for the full
-instructions.
+Keep the rest of each `tsconfig.json`, such as `compilerOptions`, `include`, `exclude` and project references. See [Migrating from `@lumirelle/tsconfig`][docs-migration-tsconfig] for the full instructions.
 
 ## Credits
 
 - [`@oxlint-flat-config/composer`](https://github.com/liangmiQwQ/oxlint-flat-config/tree/main/packages/composer):
   Oxlint composer API.
 - [`oxlint-flat-config`](https://github.com/liangmiQwQ/oxlint-flat-config): flat config helpers.
-- [`@antfu/eslint-config`](https://github.com/antfu/eslint-config): the default ignore list and the
-  original inspiration for this configuration's preferences.
+- [`@antfu/eslint-config`](https://github.com/antfu/eslint-config): the default ignore list and the original inspiration for this configuration's preferences.
 
 ## Sponsors
 

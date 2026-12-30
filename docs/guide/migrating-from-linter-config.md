@@ -1,18 +1,12 @@
 # Migrating from `@lumirelle/linter-config`
 
-`@lumirelle/linter-config@0.1.x` shared a config between ESLint and Oxlint. `@lumirelle/code-style`
-uses Oxlint for linting and Oxfmt for formatting. There is no compatibility layer or codemod, so
-update your dependencies, imports, and config together.
+`@lumirelle/linter-config@0.1.x` shared a config between ESLint and Oxlint. `@lumirelle/code-style` uses Oxlint for linting and Oxfmt for formatting. There is no compatibility layer or codemod, so update your dependencies, imports, and config together.
 
-If you used the defaults, start with [Dependency Changes](#dependency-changes) and
-[Root Entry Imports](#root-entry-imports). If you customized the old config, use the
-[option mapping](#option-and-flag-mapping) and [rule ID mapping](#legacy-module-and-rule-id-mapping)
-to translate your settings.
+If you used the defaults, start with [Dependency Changes](#dependency-changes) and [Root Entry Imports](#root-entry-imports). If you customized the old config, use the [option mapping](#option-and-flag-mapping) and [rule ID mapping](#legacy-module-and-rule-id-mapping) to translate your settings.
 
 ## Stack Examples
 
-Choose the example closest to your project. The [playground][playground] explains how to run
-each one locally.
+Choose the example closest to your project. The [playground][playground] explains how to run each one locally.
 
 | Example                        | What to Compare with Your Project                                            |
 | ------------------------------ | ---------------------------------------------------------------------------- |
@@ -28,8 +22,7 @@ each one locally.
 
 ## Dependency Changes
 
-Remove the old plugin bundles and install `@lumirelle/code-style` with its required peers,
-`oxlint >=1.98.0` and `oxfmt >=0.64.0`. Remove ESLint only if no other part of your project uses it.
+Remove the old plugin bundles and install `@lumirelle/code-style` with its required peers, `oxlint >=1.98.0` and `oxfmt >=0.64.0`. Remove ESLint only if no other part of your project uses it.
 
 ```sh
 aube remove -D @lumirelle/linter-plugins-eslint @lumirelle/linter-plugins-oxlint eslint
@@ -41,28 +34,20 @@ aube add -D tsrs
 aube add -D oxlint-tsgolint
 ```
 
-If you use pnpm, run `pnpm remove` and `pnpm add` with the same package names. For npm,
-use `npm uninstall` and `npm install`.
+If you use pnpm, run `pnpm remove` and `pnpm add` with the same package names. For npm, use `npm uninstall` and `npm install`.
 
 Remove scripts, cache entries, plugins, and parsers that only the old ESLint config used.
-Check for `eslint-config-flat-gitignore`, `eslint-flat-config-utils`, `eslint-merge-processors`,
-`@stylistic/eslint-plugin`, `@eslint-react/eslint-plugin`, `eslint-plugin-react-refresh`,
-`@next/eslint-plugin-next`, and `eslint-plugin-vuejs-accessibility`.
+Check for `eslint-config-flat-gitignore`, `eslint-flat-config-utils`, `eslint-merge-processors`, `@stylistic/eslint-plugin`, `@eslint-react/eslint-plugin`, `eslint-plugin-react-refresh`, `@next/eslint-plugin-next`, and `eslint-plugin-vuejs-accessibility`.
 
-Keep your language, framework, and test runner dependencies. The factory reads `dependencies`
-and `devDependencies` from the nearest `package.json` to
-[decide which rules to enable](./configuration.md#activation-and-detection).
+Keep your language, framework, and test runner dependencies. The factory reads `dependencies` and `devDependencies` from the nearest `package.json` to [decide which rules to enable](./configuration.md#activation-and-detection).
 
 ## Root Entry Imports
 
 Replace imports from `./eslint` and `./oxlint` with an import from the package root.
 
-**Breaking change:** The package no longer has a default export. Change `import oxlint` to
-`import { oxlint }` and keep `export default oxlint()` in your config file. Import types such as
-`OxlintOptions`, `Rules`, and `TargetOptions` from `@lumirelle/code-style` as well.
+**Breaking change:** The package no longer has a default export. Change `import oxlint` to `import { oxlint }` and keep `export default oxlint()` in your config file. Import types such as `OxlintOptions`, `Rules`, and `TargetOptions` from `@lumirelle/code-style` as well.
 
-For example, this root config enables type-aware linting and compiler diagnostics, ignores
-test fixtures, and disables one TypeScript rule:
+For example, this root config enables type-aware linting and compiler diagnostics, ignores test fixtures, and disables one TypeScript rule:
 
 ```ts
 // oxlint.config.ts
@@ -87,8 +72,7 @@ export default oxlint()
 
 ## Removing Shared Configuration
 
-If you shared `linter.config.ts` or `options.ts` between ESLint and Oxlint, move the settings
-you still need into `oxlint.config.ts`. For example, your old config might have looked like this:
+If you shared `linter.config.ts` or `options.ts` between ESLint and Oxlint, move the settings you still need into `oxlint.config.ts`. For example, your old config might have looked like this:
 
 ```ts
 // Before: linter.config.ts
@@ -122,8 +106,7 @@ export default oxlint({
 ```
 
 Once nothing imports the shared settings, delete the unused files and the old `eslint.config.js`.
-Add a nested config only where a package needs its own rules. Oxlint uses the nearest config
-for each file without merging in the parent config.
+Add a nested config only where a package needs its own rules. Oxlint uses the nearest config for each file without merging in the parent config.
 
 ## Option and Flag Mapping
 
@@ -154,14 +137,11 @@ for each file without merging in the parent config.
 Remove `stylistic`, `formatters`, and `sort`. Configure formatting in [Oxfmt](#oxfmt-pairing).
 The package also no longer accepts `solid`, `angular`, `unocss`, `perfectionist`, `pnpm`,
 `e18e`, `regexp`, `antfu`, `command`, `eslint-comments`, `unused-imports`, `antislop`, `jsonc`,
-`yaml`, `toml`, `markdown`, or `disables`. If you still need rules from those modules, add
-them through a native Oxlint config or a JavaScript plugin.
+`yaml`, `toml`, `markdown`, or `disables`. If you still need rules from those modules, add them through a native Oxlint config or a JavaScript plugin.
 
 ## Legacy Module and Rule ID Mapping
 
-If you used a Composer method such as `.override()`, update the block name as well as the
-rule IDs. The tables below use full block names for Composer calls. For the `overrides` option,
-use short names such as `typescript` instead.
+If you used a Composer method such as `.override()`, update the block name as well as the rule IDs. The tables below use full block names for Composer calls. For the `overrides` option, use short names such as `typescript` instead.
 
 | Previous rule ID or prefix             | New rule ID or prefix                                |
 | -------------------------------------- | ---------------------------------------------------- |
@@ -171,9 +151,7 @@ use short names such as `typescript` instead.
 | `test/*`                               | `jest/*` or `vitest/*`, depending on the runner      |
 | `test/no-only-tests`                   | `jest/no-focused-tests` or `vitest/no-focused-tests` |
 
-The `import/*`, `unicorn/*`, `jsdoc/*`, `node/*`, `vue/*`, and `jsx-a11y/*` prefixes stay the
-same. Check individual rule names before copying overrides. For example, React performance
-rules use `react-perf/*`, and the default Node.js rules cover fewer cases than before.
+The `import/*`, `unicorn/*`, `jsdoc/*`, `node/*`, `vue/*`, and `jsx-a11y/*` prefixes stay the same. Check individual rule names before copying overrides. For example, React performance rules use `react-perf/*`, and the default Node.js rules cover fewer cases than before.
 
 | Previous block                                                                       | New block                                                                      |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
@@ -188,13 +166,11 @@ rules use `react-perf/*`, and the default Node.js rules cover fewer cases than b
 | `lumirelle/test/rules`                                                               | `lumirelle/jest`, `lumirelle/vitest`                                           |
 
 The JavaScript and TypeScript blocks now include the `imports`, `unicorn`, and `jsdoc` rules.
-If you want an override to apply to both languages, set it in both blocks. See
-[Named Blocks](./configuration.md#named-blocks) for the full list.
+If you want an override to apply to both languages, set it in both blocks. See [Named Blocks](./configuration.md#named-blocks) for the full list.
 
 ## Overrides and Composition
 
-Remove the `rules` wrapper from each entry in `overrides`. Here's how the previous version
-configured two TypeScript rules:
+Remove the `rules` wrapper from each entry in `overrides`. Here's how the previous version configured two TypeScript rules:
 
 ```ts
 // Before
@@ -208,8 +184,7 @@ export default oxlint({
 })
 ```
 
-Use `overrides.typescript` for the first rule and `typescript.overridesTypeAware` for the
-type-aware rule:
+Use `overrides.typescript` for the first rule and `typescript.overridesTypeAware` for the type-aware rule:
 
 ```ts
 // oxlint.config.ts
@@ -223,13 +198,10 @@ export default oxlint({
 })
 ```
 
-If the same rule appears in multiple places, `typescript.overrides` takes precedence over
-`overrides.typescript`, and `typescript.overridesTypeAware` takes precedence over both.
+If the same rule appears in multiple places, `typescript.overrides` takes precedence over `overrides.typescript`, and `typescript.overridesTypeAware` takes precedence over both.
 See [Override Precedence](./configuration.md#override-precedence) for the full order.
 
-The `files` option replaces the default scope for `jsx.a11y`, `react`, `nextjs`, `vue`, `jest`,
-and `vitest`. To make an exception for specific files without replacing a whole scope, pass
-an extra config after the factory options:
+The `files` option replaces the default scope for `jsx.a11y`, `react`, `nextjs`, `vue`, `jest`, and `vitest`. To make an exception for specific files without replacing a whole scope, pass an extra config after the factory options:
 
 ```ts
 // oxlint.config.ts
@@ -247,8 +219,7 @@ export default oxlint(
 )
 ```
 
-If you already use the Composer, you can edit a named block and append the exception in
-the same chain:
+If you already use the Composer, you can edit a named block and append the exception in the same chain:
 
 ```ts
 // oxlint.config.ts
@@ -280,14 +251,11 @@ export default oxlint({
 })
 ```
 
-Oxlint reads `.gitignore` and `.git/info/exclude` separately. If Git also ignores `dist/`,
-removing `**/dist` from the defaults won't make Oxlint check that directory. See
-[Oxlint's ignore file reference][oxlint-ignores] for `--no-ignore` and related options.
+Oxlint reads `.gitignore` and `.git/info/exclude` separately. If Git also ignores `dist/`, removing `**/dist` from the defaults won't make Oxlint check that directory. See [Oxlint's ignore file reference][oxlint-ignores] for `--no-ignore` and related options.
 
 ## Type-Aware Linting and Backends
 
-`typeAware` and `typeCheck` are **root-config-only** options. Oxlint rejects either option in
-a nested config, even if you set it to `false`.
+`typeAware` and `typeCheck` are **root-config-only** options. Oxlint rejects either option in a nested config, even if you set it to `false`.
 
 1. Install `tsrs` (recommended) or `oxlint-tsgolint` alongside Oxlint.
 2. Set `typeAware: true` in the root config. Installing a backend doesn't enable type-aware linting.
@@ -307,17 +275,12 @@ export default oxlint({
 })
 ```
 
-Some rule IDs change when you enable type-aware linting. For example, Oxlint reports
-`typescript/only-throw-error` instead of `no-throw-literal`. Check the
-[rule selection table](./type-aware.md#rule-selection) before moving your overrides.
+Some rule IDs change when you enable type-aware linting. For example, Oxlint reports `typescript/only-throw-error` instead of `no-throw-literal`. Check the [rule selection table](./type-aware.md#rule-selection) before moving your overrides.
 
 If you previously set `tsconfigPath`, keep your `tsconfig.json` files and project references.
-The backend selects a project for each file. The `--tsconfig` flag affects import resolution,
-not which project the backend uses for type-aware linting.
+The backend selects a project for each file. The `--tsconfig` flag affects import resolution, not which project the backend uses for type-aware linting.
 
-Build any packages that provide declaration files before linting. Otherwise, the backend may
-report `typescript/TS2307` for imports it can't resolve. The [monorepo example][stack-monorepo]
-shows how to build and test packages that depend on each other.
+Build any packages that provide declaration files before linting. Otherwise, the backend may report `typescript/TS2307` for imports it can't resolve. The [monorepo example][stack-monorepo] shows how to build and test packages that depend on each other.
 
 ## CLI, Child Invocation, and Editors
 
@@ -344,8 +307,7 @@ See [CLI and Editors](./usage.md) for more examples.
 
 ### Editor and LSP Setup
 
-In VS Code, install the [Oxc extension][oxlint-editors]. To recommend it to your team, add
-the extension ID to `.vscode/extensions.json`:
+In VS Code, install the [Oxc extension][oxlint-editors]. To recommend it to your team, add the extension ID to `.vscode/extensions.json`:
 
 ```json
 {
@@ -363,22 +325,16 @@ To apply lint fixes when you save a file, add this setting to `.vscode/settings.
 }
 ```
 
-Leave `oxc.typeAware` unset to follow the root config. An explicit editor setting overrides
-Oxlint's configured value without updating the setting that nested configs use to select rules.
+Leave `oxc.typeAware` unset to follow the root config. An explicit editor setting overrides Oxlint's configured value without updating the setting that nested configs use to select rules.
 
-For Zed, JetBrains IDEs, Neovim, and other editors that use `oxlint --lsp`, see
-[editor setup][oxlint-editors] and the [LSP configuration reference][oxlint-lsp-config].
+For Zed, JetBrains IDEs, Neovim, and other editors that use `oxlint --lsp`, see [editor setup][oxlint-editors] and the [LSP configuration reference][oxlint-lsp-config].
 
 ## Known Limits and Component Paths
 
-If nested packages report different rules after migration, check that the root config calls
-the factory first and that all package copies share a compatible registry protocol and a
-JavaScript context. [Known Limits](./type-aware.md#known-limits) covers separate processes,
+If nested packages report different rules after migration, check that the root config calls the factory first and that all package copies share a compatible registry protocol and a JavaScript context. [Known Limits](./type-aware.md#known-limits) covers separate processes,
 wrappers, config reloads, and changes made through the Composer.
 
-Oxlint matches the physical `.vue`, `.svelte`, or `.astro` file path. In a TypeScript project,
-even components written entirely in JavaScript use TypeScript rules. If you relied on
-`no-undef` for those components, restore it for the paths you know contain only JavaScript:
+Oxlint matches the physical `.vue`, `.svelte`, or `.astro` file path. In a TypeScript project, even components written entirely in JavaScript use TypeScript rules. If you relied on `no-undef` for those components, restore it for the paths you know contain only JavaScript:
 
 ```ts
 // oxlint.config.ts
@@ -393,13 +349,11 @@ export default oxlint(
 )
 ```
 
-Changing `vue.files` limits Vue rules and macro globals without changing the language rules
-for other components. See [Components](./components.md) for Vue, Svelte, and Astro examples.
+Changing `vue.files` limits Vue rules and macro globals without changing the language rules for other components. See [Components](./components.md) for Vue, Svelte, and Astro examples.
 
 ## Oxfmt Pairing
 
-Move formatting preferences from the old `stylistic` and `formatters` options to
-[`oxfmt.config.ts`][oxfmt-config]. Apply lint fixes before formatting:
+Move formatting preferences from the old `stylistic` and `formatters` options to [`oxfmt.config.ts`][oxfmt-config]. Apply lint fixes before formatting:
 
 ```sh
 oxlint --fix
