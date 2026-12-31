@@ -4,9 +4,9 @@ Lumirelle's shared Oxlint and Oxfmt configurations give projects a common starti
 
 ## Language
 
-**Root entry**:
-The package's single public configuration entry point, which exposes both **Factories** and their public types through named exports only.
-_Avoid_: index, main, subpath
+**Tool entry**:
+The `@lumirelle/code-style/oxlint` subpath exposes the **Oxlint factory** and its types. The `@lumirelle/code-style/oxfmt` subpath exposes the **Oxfmt factory** and its types.
+_Avoid_: index, main, root entry
 
 **Factory**:
 An entry point for creating a tool configuration from shared defaults and project-specific options.

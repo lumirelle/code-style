@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer'
 import { spawn } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { once } from 'node:events'
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -10,7 +10,7 @@ import type { OxlintConfig } from 'oxlint'
 import { describe, expect, it } from 'vitest'
 import { isJsonObject, parseJsonChecked } from '../../../scripts/json.ts'
 import { OXLINT_BIN } from '../../../scripts/tooling.ts'
-import { oxlint } from '../src/index.ts'
+import { oxlint } from '../src/oxlint/index.ts'
 import { effectiveRules } from './helpers/effective-config.ts'
 import {
   lintNativeWorkspace,
@@ -21,7 +21,7 @@ import {
 } from './helpers/native-oxlint.ts'
 import { scratchDirectory } from './helpers/oxlint-binary.ts'
 
-const SOURCE_SPECIFIER = JSON.stringify(new URL('../src/index.ts', import.meta.url).href)
+const SOURCE_SPECIFIER = JSON.stringify(new URL('../src/oxlint/index.ts', import.meta.url).href)
 
 async function withWorkspace(run: (directory: string) => Promise<void> | void): Promise<void> {
   const { directory, remove } = scratchDirectory('lumirelle-type-aware-')
@@ -65,7 +65,7 @@ function typeAwareRule(config: OxlintConfig, file = 'src/throw.ts'): unknown {
   return effectiveRules(config, file)['no-throw-literal']
 }
 
-const BARE_PACKAGE_SPECIFIER = JSON.stringify('@lumirelle/code-style')
+const BARE_PACKAGE_SPECIFIER = JSON.stringify('@lumirelle/code-style/oxlint')
 
 const THROW_SOURCE = "export function fail(): never {\n  throw 'bad'\n}\n"
 const JS_THROW_SOURCE = "export function fail() {\n  throw 'bad'\n}\n"
@@ -90,24 +90,24 @@ function installFactoryCopy(
   protocol?: string,
 ): void {
   const packageDirectory = join(workspace, relativeRoot, 'node_modules', '@lumirelle', 'code-style')
-  mkdirSync(join(packageDirectory, 'dist'), { recursive: true })
+  cpSync(dirname(BUILT_FACTORY), join(packageDirectory, 'dist'), { recursive: true })
   const factory = readFileSync(BUILT_FACTORY, 'utf8')
   const source =
     protocol == null || protocol === '' ? factory : factory.replaceAll('lumirelle.code-style.type-aware.v1', protocol)
-  writeFileSync(join(packageDirectory, 'dist', 'index.mjs'), source)
+  writeFileSync(join(packageDirectory, 'dist', 'oxlint.mjs'), source)
   writeFileSync(
     join(packageDirectory, 'package.json'),
     JSON.stringify({
       name: '@lumirelle/code-style',
       version,
       type: 'module',
-      exports: { '.': './index.mjs' },
+      exports: { './oxlint': './index.mjs' },
     }),
   )
   const traceFile = join(workspace, 'trace.log')
   writeFileSync(
     join(packageDirectory, 'index.mjs'),
-    `import { oxlint as factory } from './dist/index.mjs'
+    `import { oxlint as factory } from './dist/oxlint.mjs'
 import { appendFileSync } from 'node:fs'
 function oxlint(...args) {
   appendFileSync(${JSON.stringify(traceFile)}, ${JSON.stringify(id)} + '\\n')
@@ -495,14 +495,14 @@ describe('factory in real Oxlint CLI scenarios', () => {
       writeWorkspaceFile(
         project.directory,
         'oxlint.config.ts',
-        `import { oxlint } from '@lumirelle/code-style'
+        `import { oxlint } from '@lumirelle/code-style/oxlint'
 export default oxlint({ typescript: true, typeAware: true })
 `,
       )
       writeWorkspaceFile(
         project.directory,
         'child/oxlint.config.ts',
-        `import { oxlint } from '@lumirelle/code-style'
+        `import { oxlint } from '@lumirelle/code-style/oxlint'
 export default oxlint({ typescript: true })
 `,
       )
@@ -555,14 +555,14 @@ export default oxlint({ typescript: true })
         writeWorkspaceFile(
           project.directory,
           'oxlint.config.ts',
-          `import { oxlint } from '@lumirelle/code-style'
+          `import { oxlint } from '@lumirelle/code-style/oxlint'
 export default oxlint({ typescript: true, typeAware: true })
 `,
         )
         writeWorkspaceFile(
           project.directory,
           'child/oxlint.config.ts',
-          `import { oxlint } from '@lumirelle/code-style'
+          `import { oxlint } from '@lumirelle/code-style/oxlint'
 export default oxlint({ typescript: true })
 `,
         )

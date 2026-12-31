@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { OxlintConfig } from 'oxlint'
 import { describe, expect, it } from 'vitest'
-import type { Rules } from '../src/index.ts'
-import { oxlint } from '../src/index.ts'
+import type { Rules } from '../src/oxlint/index.ts'
+import { oxlint } from '../src/oxlint/index.ts'
 import { effectiveRules } from './helpers/effective-config.ts'
 import { createNativeProject, lintNativeProject, PACKAGE_ENTRY_URL } from './helpers/native-oxlint.ts'
 
@@ -417,7 +417,7 @@ describe('native Oxlint factory', () => {
   })
 
   it('emits declarations for the public exported contract', () => {
-    const declarations = readFileSync(join(root, 'dist/index.d.mts'), 'utf8')
+    const declarations = readFileSync(join(root, 'dist/oxlint.d.mts'), 'utf8')
     expect(declarations).toContain('declare function oxlint')
     expect(declarations).not.toContain('oxlint as default')
     expect(declarations).toContain('typeAware')

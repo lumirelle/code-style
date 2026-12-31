@@ -27,7 +27,7 @@ Create `oxlint.config.ts` in your project root:
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint()
 ```
@@ -41,7 +41,7 @@ The factory reads the nearest `package.json` to decide which rules to enable. Fo
 Create `oxfmt.config.ts` in your project root:
 
 ```ts
-import { oxfmt } from '@lumirelle/code-style'
+import { oxfmt } from '@lumirelle/code-style/oxfmt'
 
 export default oxfmt()
 ```

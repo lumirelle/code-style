@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Rules } from '../src/index.ts'
+import type { Rules } from '../src/oxlint/index.ts'
 import { conditions, rules as inventory } from '../src/oxlint/rules.ts'
 import {
   asRules,

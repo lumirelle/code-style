@@ -103,7 +103,7 @@ function snapshot(projectDirectory: string): Snapshot {
 
 function runFormatterHandoff() {
   if (!existsSync(PACKAGE_ENTRY_PATH)) {
-    throw new Error(`The built package Root entry is missing at ${PACKAGE_ENTRY_PATH}; run the build first.`)
+    throw new Error(`The built package Oxlint entry is missing at ${PACKAGE_ENTRY_PATH}; run the build first.`)
   }
   const projectDirectory = mkdtempSync(join(tmpdir(), 'lumirelle-formatter-handoff-'))
   try {
@@ -121,8 +121,8 @@ function runFormatterHandoff() {
         2,
       ),
     )
-    const entry = JSON.stringify(pathToFileURL(PACKAGE_ENTRY_PATH).href)
     for (const tool of ['oxlint', 'oxfmt']) {
+      const entry = JSON.stringify(new URL(`${tool}.mjs`, pathToFileURL(PACKAGE_ENTRY_PATH)).href)
       writeFileSync(
         join(projectDirectory, `${tool}.config.ts`),
         `import { ${tool} } from ${entry}\n\nexport default ${tool}()\n`,

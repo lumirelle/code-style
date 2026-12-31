@@ -1,5 +1,5 @@
 // @ts-check
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 // A React and accessibility consumer with custom React, accessibility and Jest scopes.
 export default oxlint({

@@ -3,6 +3,8 @@ import type { IgnorePatterns } from '../ignores.ts'
 import { resolveIgnores } from '../ignores.ts'
 import { missingPeer } from '../peer.ts'
 
+export type { OxfmtConfig } from 'oxfmt'
+
 // Key remapping preserves known properties alongside Oxfmt's string index signature.
 export type OxfmtOptions = {
   [K in keyof OxfmtConfig as K extends 'ignorePatterns' ? never : K]: OxfmtConfig[K]

@@ -88,12 +88,12 @@ export function assertNoInheritedConfigs(directory: string): void {
   }
 }
 
-/** Resolves the built public Root entry of `@lumirelle/code-style`. */
+/** Resolves the built public Oxlint entry of `@lumirelle/code-style`. */
 export function resolveBuiltProject(): BuiltProject {
   const { directory, manifest } = packageLocation('@lumirelle/code-style')
-  const entryPath = join(directory, 'dist', 'index.mjs')
+  const entryPath = join(directory, 'dist', 'oxlint.mjs')
   if (!existsSync(entryPath)) {
-    throw new Error(`Missing built public Root entry at ${entryPath}; run \`mise run build\` before the benchmark.`)
+    throw new Error(`Missing built public Oxlint entry at ${entryPath}; run \`mise run build\` before the benchmark.`)
   }
   return {
     packageDirectory: directory,
@@ -124,7 +124,7 @@ export function resolveBackend(): BackendVersion {
  * Writes one isolated consumer fixture under `parentDirectory`.
  *
  * The fixture contains only the deterministic `src/` corpus, the mock manifest and a consumer
- * `node_modules` link to the built package, so the project arm imports the public Root entry.
+ * `node_modules` link to the built package, so the project arm imports the public Oxlint entry.
  */
 export function createCorpusFixture(
   parentDirectory: string,

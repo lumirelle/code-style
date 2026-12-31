@@ -46,10 +46,10 @@ describe('benchmark fixture isolation and construction', () => {
     }).toThrow(`Inherited Oxlint configuration would affect the benchmark fixture: ${config}`)
   })
 
-  it('resolves the built public Root entry and fails clearly when it is missing', () => {
+  it('resolves the built public Oxlint entry and fails clearly when it is missing', () => {
     const project = resolveBuiltProject()
 
-    expect(project.entryPath.endsWith(join('packages', 'config', 'dist', 'index.mjs'))).toBe(true)
+    expect(project.entryPath.endsWith(join('packages', 'config', 'dist', 'oxlint.mjs'))).toBe(true)
     expect(existsSync(project.entryPath)).toBe(true)
     expect(project.version).not.toBe('')
   })
@@ -68,7 +68,7 @@ describe('benchmark fixture isolation and construction', () => {
     for (const name of sources.keys()) {
       expect(existsSync(join(fixture.directory, 'src', name))).toBe(true)
     }
-    expect(existsSync(join(fixture.directory, 'node_modules', '@lumirelle', 'code-style', 'dist', 'index.mjs'))).toBe(
+    expect(existsSync(join(fixture.directory, 'node_modules', '@lumirelle', 'code-style', 'dist', 'oxlint.mjs'))).toBe(
       true,
     )
 

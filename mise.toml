@@ -43,7 +43,7 @@ run = { task = "//docs:{{usage.mode}}" }
 
 [tasks.play]
 description = "Lint every registered Stack example, or one Stack by name."
-# The examples import the package's built Root entry, so they need a fresh build.
+# The examples import the package's built Oxlint entry, so they need a fresh build.
 depends = "build"
 usage = '''
 arg "[name]" help="A Stack directory name under playground/"
@@ -52,7 +52,7 @@ run = 'mise run //playground:play {{ usage.name if usage.name else "" }}'
 
 [tasks.benchmark]
 description = "Run the reproducible Oxlint benchmark on the deterministic fixture."
-# The project arm imports the package's built Root entry, so the benchmark needs a fresh build.
+# The project arm imports the package's built Oxlint entry, so the benchmark needs a fresh build.
 depends = "build"
 usage = '''
 flag "-s --smoke" help="Run the quick reduced-corpus smoke validation instead of the full benchmark."

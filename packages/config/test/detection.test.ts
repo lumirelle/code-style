@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import type { OxlintConfig } from 'oxlint'
 import { describe, expect, it } from 'vitest'
 import { isJsonObject } from '../../../scripts/json.ts'
-import type { BlockName, Rules } from '../src/index.ts'
+import type { BlockName, Rules } from '../src/oxlint/index.ts'
 import { parseOxlintConfigJson } from './helpers/effective-config.ts'
 import {
   lintNativeWorkspace,

@@ -15,7 +15,7 @@ const MIGRATION = readFileSync(
   'utf8',
 )
 const TSRS_ENV = nativeBackendEnvironment('tsrs')
-const ROOT_IMPORT = "from '@lumirelle/code-style'"
+const ROOT_IMPORT = "from '@lumirelle/code-style/oxlint'"
 const BUILT_IMPORT = `from ${JSON.stringify(PACKAGE_ENTRY_URL)}`
 
 interface MigrationConfigSnippet {
@@ -125,7 +125,7 @@ describe('the direct migration guide examples', () => {
     }
   })
 
-  it('ships complete Root-entry config snippets for the tested examples', () => {
+  it('ships complete Oxlint config snippets for the tested examples', () => {
     expect(SNIPPETS.length).toBeGreaterThanOrEqual(7)
     expect(SNIPPETS.some((snippet) => snippet.path === 'packages/web/oxlint.config.ts')).toBe(true)
     expect(SNIPPETS.some((snippet) => snippet.source.includes('typeAware: true'))).toBe(true)

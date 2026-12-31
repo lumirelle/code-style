@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { oxlint } from '../src/index.ts'
+import { oxlint } from '../src/oxlint/index.ts'
 import { effectiveGlobals, effectiveRules } from './helpers/effective-config.ts'
 import { createNativeProject, lintNativeProject, PACKAGE_ENTRY_URL } from './helpers/native-oxlint.ts'
 

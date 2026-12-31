@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { RuleConfig, Rules } from '../src/index.ts'
-import { oxlint } from '../src/index.ts'
+import type { RuleConfig, Rules } from '../src/oxlint/index.ts'
+import { oxlint } from '../src/oxlint/index.ts'
 import { conditions, rules as inventory } from '../src/oxlint/rules.ts'
 import { configSource, effectiveRules } from './helpers/effective-config.ts'
 import { createNativeProject, lintNativeProject, ruleIdsFor as diagnosticsFor } from './helpers/native-oxlint.ts'

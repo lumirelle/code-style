@@ -7,7 +7,7 @@ To catch mistakes that require type information, such as an unhandled promise, i
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   typeAware: true,

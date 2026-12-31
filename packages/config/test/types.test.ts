@@ -1,20 +1,20 @@
 import type { OxlintConfig } from 'oxlint'
 import { describe, expect, expectTypeOf, it } from 'vitest'
+import type { OxfmtConfig, OxfmtOptions } from '../src/oxfmt/index.ts'
+import { oxfmt } from '../src/oxfmt/index.ts'
 import type {
   BlockName,
   Composer,
   ConfigInput,
   JsxOptions,
   ModuleOptions,
-  OxfmtConfig,
-  OxfmtOptions,
   OxlintOptions,
   RuleConfig,
   Rules,
   TargetOptions,
   TypeScriptOptions,
-} from '../src/index.ts'
-import { oxfmt, oxlint } from '../src/index.ts'
+} from '../src/oxlint/index.ts'
+import { oxlint } from '../src/oxlint/index.ts'
 
 describe('native public option types', () => {
   it('preserves native formatter types and accepts an ignore callback', () => {

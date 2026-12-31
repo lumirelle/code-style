@@ -12,7 +12,7 @@ export default defineConfig({
       'test/fixtures/**',
       'playground/**',
     ],
-    // Real Oxlint, semantic backend and LSP tests spawn processes and load the built Root entry,
+    // Real Oxlint, semantic backend and LSP tests spawn processes and load the built Oxlint entry,
     // which exceeds Vitest's 5-second default timeout.
     testTimeout: 20_000,
   },

@@ -2,7 +2,7 @@
 
 `@lumirelle/linter-config@0.1.x` shared a config between ESLint and Oxlint. `@lumirelle/code-style` uses Oxlint for linting and Oxfmt for formatting. There is no compatibility layer or codemod, so update your dependencies, imports, and config together.
 
-If you used the defaults, start with [Dependency Changes](#dependency-changes) and [Root Entry Imports](#root-entry-imports). If you customized the old config, use the [option mapping](#option-and-flag-mapping) and [rule ID mapping](#legacy-module-and-rule-id-mapping) to translate your settings.
+If you used the defaults, start with [Dependency Changes](#dependency-changes) and [Tool Imports](#tool-imports). If you customized the old config, use the [option mapping](#option-and-flag-mapping) and [rule ID mapping](#legacy-module-and-rule-id-mapping) to translate your settings.
 
 ## Stack Examples
 
@@ -41,17 +41,17 @@ Check for `eslint-config-flat-gitignore`, `eslint-flat-config-utils`, `eslint-me
 
 Keep your language, framework, and test runner dependencies. The factory reads `dependencies` and `devDependencies` from the nearest `package.json` to [decide which rules to enable](./configuration.md#activation-and-detection).
 
-## Root Entry Imports
+## Tool Imports
 
-Replace imports from `./eslint` and `./oxlint` with an import from the package root.
+Replace imports from `./eslint` and `./oxlint` with a named import from `@lumirelle/code-style/oxlint`.
 
-**Breaking change:** The package no longer has a default export. Change `import oxlint` to `import { oxlint }` and keep `export default oxlint()` in your config file. Import types such as `OxlintOptions`, `Rules`, and `TargetOptions` from `@lumirelle/code-style` as well.
+**Breaking change:** The package no longer has a default export. Change `import oxlint` to `import { oxlint }` and keep `export default oxlint()` in your config file. Import types such as `OxlintOptions`, `Rules`, and `TargetOptions` from `@lumirelle/code-style/oxlint` as well.
 
 For example, this root config enables type-aware linting and compiler diagnostics, ignores test fixtures, and disables one TypeScript rule:
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   typeAware: true,
@@ -65,7 +65,7 @@ In a nested package, call the same factory without the root options:
 
 ```ts
 // packages/web/oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint()
 ```
@@ -94,7 +94,7 @@ You can drop `tsconfigPath`:
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   typeAware: true,
@@ -188,7 +188,7 @@ Use `overrides.typescript` for the first rule and `typescript.overridesTypeAware
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   overrides: { typescript: { 'typescript/no-explicit-any': 'warn' } },
@@ -205,7 +205,7 @@ The `files` option replaces the default scope for `jsx.a11y`, `react`, `nextjs`,
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint(
   {
@@ -223,7 +223,7 @@ If you already use the Composer, you can edit a named block and append the excep
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   ignores: ['generated/**'],
@@ -244,7 +244,7 @@ To remove a default pattern, pass a callback that returns the list you want to u
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   ignores: (originals) => originals.filter((pattern) => pattern !== '**/dist'),
@@ -265,7 +265,7 @@ Use `typescript.overridesTypeAware` to customize type-aware rules:
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   typeAware: true,
@@ -338,7 +338,7 @@ Oxlint matches the physical `.vue`, `.svelte`, or `.astro` file path. In a TypeS
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint(
   {},

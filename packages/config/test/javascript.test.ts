@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Rules } from '../src/index.ts'
+import type { Rules } from '../src/oxlint/index.ts'
 import { base, conditions, rules as inventory } from '../src/oxlint/rules.ts'
 import { effectiveRules, resolveConsumerConfig } from './helpers/effective-config.ts'
 import { createNativeProject, lintNativeProject, PACKAGE_ENTRY_URL } from './helpers/native-oxlint.ts'

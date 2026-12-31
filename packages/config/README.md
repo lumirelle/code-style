@@ -34,7 +34,7 @@ Create `oxlint.config.ts` in your project root:
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint()
 ```
@@ -53,7 +53,7 @@ npm install -D tsrs
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   typeAware: true,
@@ -66,7 +66,7 @@ export default oxlint({
 Create `oxfmt.config.ts` in your project root:
 
 ```ts
-import { oxfmt } from '@lumirelle/code-style'
+import { oxfmt } from '@lumirelle/code-style/oxfmt'
 
 export default oxfmt()
 ```
@@ -123,7 +123,7 @@ Use `overrides` to change individual rules. The factory returns a [Composer](htt
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   ignores: ['generated/**'],

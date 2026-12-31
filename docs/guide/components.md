@@ -33,7 +33,7 @@ If you know which components contain only JavaScript, you can restore `no-undef`
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint(
   {},

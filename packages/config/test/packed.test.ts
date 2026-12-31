@@ -105,7 +105,7 @@ describe('the packed package artifact', () => {
     ['oxlint', { oxlint: OXLINT_VERSION }],
     ['neither', {}],
   ] as const)(
-    'loads the root with %s installed',
+    'loads the tool entries with %s installed',
     (tool, peers) => {
       const consumer = join(scratch, tool)
       mkdirSync(consumer, { recursive: true })
@@ -124,9 +124,13 @@ describe('the packed package artifact', () => {
           '-e',
           `
       import assert from 'node:assert/strict'
-      import * as config from '@lumirelle/code-style'
-      assert.ok(import.meta.resolve('@lumirelle/code-style/ts').endsWith('/tsconfig.ts.json'))
+      assert.throws(() => import.meta.resolve('@lumirelle/code-style'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' })
+      for (const preset of ['ts', 'vue', 'react']) {
+        assert.ok(import.meta.resolve('@lumirelle/code-style/' + preset).endsWith('/tsconfig.' + preset + '.json'))
+      }
       for (const name of ['oxlint', 'oxfmt']) {
+        const config = await import('@lumirelle/code-style/' + name)
+        assert.deepEqual(Object.keys(config), [name])
         if (name === '${tool}') {
           assert.ok(await config[name]())
         } else {
@@ -191,7 +195,7 @@ describe('the packed package artifact', () => {
     mkdirSync(join(consumer, 'src'), { recursive: true })
     writeFileSync(
       join(consumer, 'oxlint.config.ts'),
-      `import { oxlint } from '@lumirelle/code-style'
+      `import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint()
 `,
@@ -200,7 +204,7 @@ export default oxlint()
     writeFileSync(join(consumer, 'src/clean.js'), 'export const value = 1\n')
     writeFileSync(
       join(consumer, 'oxfmt.config.ts'),
-      `import { oxfmt } from '@lumirelle/code-style'
+      `import { oxfmt } from '@lumirelle/code-style/oxfmt'
 
 export default oxfmt()
 `,
@@ -235,8 +239,10 @@ export default oxfmt()
       expect.arrayContaining([
         'LICENSE.md',
         'README.md',
-        'dist/index.d.mts',
-        'dist/index.mjs',
+        'dist/oxfmt.d.mts',
+        'dist/oxfmt.mjs',
+        'dist/oxlint.d.mts',
+        'dist/oxlint.mjs',
         'package.json',
         'tsconfig.react.json',
         'tsconfig.ts.json',

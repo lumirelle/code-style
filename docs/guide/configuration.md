@@ -26,34 +26,32 @@ npm install -D tsrs
 
 We recommend keeping `skipLibCheck: true`, as in our TypeScript configs. Checking every declaration file can slow down type checking, especially in large projects. Errors within a dependency's declarations or conflicts between dependencies can also cause your project's type check to fail. With `skipLibCheck` enabled, TypeScript still uses those declarations to check how your code calls each API.
 
-The root entry's declarations reference both Oxlint and Oxfmt. For example, if you install only Oxfmt and set `skipLibCheck: false`, TypeScript may report `TS2307: Cannot find module 'oxlint'` even though `oxfmt()` works at runtime. The same applies to an Oxlint-only installation. If you need to check declaration files, install both tools to resolve these missing imports.
+## Tool Entries and Factories
 
-## Root Entry and Factory
-
-This package exports two config factory functions, you can import `oxlint` and `oxfmt` by name from the package root, then call them without arguments to use the defaults:
+Import each factory and its types from the corresponding tool subpath. If you previously imported from `@lumirelle/code-style`, switch to `/oxlint` or `/oxfmt`. Call each factory without arguments to use the defaults:
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint()
 ```
 
 ```ts
 // oxfmt.config.ts
-import { oxfmt } from '@lumirelle/code-style'
+import { oxfmt } from '@lumirelle/code-style/oxfmt'
 
 export default oxfmt()
 ```
 
 `oxlint(options?, ...userConfigs)` returns a thenable [Composer](#composition). The factory applies `options` to the built-in blocks, then appends `userConfigs` in the order you pass them. You can pass native Oxlint configs, nested arrays, falsy values, or promises.
 
-You can also import these oxlint-related types from the package root: `BlockName`, `Composer`, `ConfigInput`,
+You can also import these types from `@lumirelle/code-style/oxlint`: `BlockName`, `Composer`, `ConfigInput`,
 `JsxOptions`, `ModuleOptions`, `OxlintOptions`, `RuleConfig`, `Rules`, `TargetOptions`, and `TypeScriptOptions`. The package doesn't re-export helpers from `oxlint-flat-config` or `@oxlint-flat-config/composer`.
 
 `oxfmt(options?)` is just a wrapper with some default options setup for `defineConfig` of `oxfmt`.
 
-You can also import these oxfmt-related types from the package root: `OxfmtOptions`.
+You can also import `OxfmtConfig` and `OxfmtOptions` from `@lumirelle/code-style/oxfmt`.
 
 ## Oxlint Specific Configuration
 
@@ -86,7 +84,7 @@ Explicit options take precedence over detection. Set an option to `true` or pass
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   typescript: { overrides: { 'typescript/no-explicit-any': 'warn' } },
@@ -203,7 +201,7 @@ In this example, `typescript.overrides` takes precedence over `overrides.typescr
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   overrides: {
@@ -250,7 +248,7 @@ Use `.override()` to edit an existing block and `.append()` to add a new one. Th
 
 ```ts
 // oxlint.config.ts
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
   ignores: ['generated/**'],
@@ -284,7 +282,7 @@ Below example changes the spacing while keeping the sorting blank-line partition
 
 ```ts
 // oxfmt.config.ts
-import { oxfmt } from '@lumirelle/code-style'
+import { oxfmt } from '@lumirelle/code-style/oxfmt'
 
 export default oxfmt({
   printWidth: 100,

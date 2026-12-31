@@ -1,5 +1,5 @@
 import { assert, describe, expect, it } from 'vitest'
-import { oxfmt } from '../src/index.ts'
+import { oxfmt } from '../src/oxfmt/index.ts'
 
 describe('the Oxfmt factory', () => {
   it('appends arrays and replaces defaults with a callback over a fresh copy', () => {

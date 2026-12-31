@@ -1,8 +1,8 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { isJsonObject, parseJsonChecked } from '../../../scripts/json.ts'
-import type { Rules } from '../src/index.ts'
-import { oxlint } from '../src/index.ts'
+import type { Rules } from '../src/oxlint/index.ts'
+import { oxlint } from '../src/oxlint/index.ts'
 import { conditions, rules as inventory } from '../src/oxlint/rules.ts'
 import { asRules, configSource, effectiveRules, resolveConsumerConfig } from './helpers/effective-config.ts'
 import {

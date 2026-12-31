@@ -9,7 +9,7 @@ import { normalizeOxlintReport, parseOxlintReportJson } from '../../../../script
 import { OXLINT_BIN, PACKAGE_ENTRY_PATH } from '../../../../scripts/tooling.ts'
 import { scratchDirectory } from './oxlint-binary.ts'
 
-/** The built public Root entry consumed by external fixtures through the package contract. */
+/** The built public Oxlint entry consumed by external fixtures through the package contract. */
 export const PACKAGE_ENTRY_URL = pathToFileURL(PACKAGE_ENTRY_PATH).href
 
 /** Type-aware backends supported by Oxlint and installed for the semantic test matrix. */
@@ -54,7 +54,7 @@ export function writeWorkspaceFile(directory: string, relative: string, contents
 }
 
 /**
- * Writes a scratch consumer project whose Oxlint configuration imports the built public Root entry.
+ * Writes a scratch consumer project whose Oxlint configuration imports the built public Oxlint entry.
  *
  * The fixture owns its manifest and source files, so Oxlint loads exactly the configuration and
  * project contents the test describes.

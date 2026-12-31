@@ -1,5 +1,5 @@
 // @ts-check
-import { oxlint } from '@lumirelle/code-style'
+import { oxlint } from '@lumirelle/code-style/oxlint'
 
 // A Next.js App Router consumer with custom React and Next.js scopes.
 export default oxlint({
