@@ -112,17 +112,17 @@ Add a nested config only where a package needs its own rules. Oxlint uses the ne
 
 ### Languages, Frameworks, and Test Runners
 
-| Previous option                                      | How to migrate                                                                                                                                                                            |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `javascript`                                         | Use `javascript.overrides` to customize individual rules. You can't disable JavaScript rules as a group.                                                                                  |
-| `typescript: true \| false`                          | Keep the boolean. With `false`, the factory applies JavaScript rules to TypeScript and component files.                                                                                   |
-| `typescript.tsconfigPath`, `typescript.erasableOnly` | Remove both options. Keep your `tsconfig.json` and project references. The backend resolves the project automatically.                                                                    |
-| `node`                                               | Keep the boolean or pass `{ overrides }`. The factory enables Node.js rules by default. Setting `node: false` leaves browser and Node.js globals available.                               |
-| `react`, `nextjs`                                    | Keep the booleans or pass `{ files, overrides }`. The factory detects React from `react` or `react-dom` and Next.js from `next`.                                                          |
-| `jsx`                                                | Use `jsx.a11y` for accessibility rules. The factory enables them when either React or Vue is enabled. Set `jsx: false` to disable them.                                                   |
-| `vue.a11y`, `vue.vueVersion`, `vue.sfcBlocks`        | Remove or comment them, because the support for vue template linting is still in progress now.                                                                                            |
-| `test`                                               | Use `jest` and `vitest` separately. Each accepts a boolean or `{ files, overrides }`. If you use both runners, [split their file patterns](./configuration.md#exceptions-for-jest-and-vitest).           |
-| `svelte`, `astro`, `componentExts`                   | Remove or comment these options. Oxlint extracts scripts from Svelte and Astro files and frontmatter from Astro pages, and the support for the template linting is still in progress now. |
+| Previous option                                      | How to migrate                                                                                                                                                                                 |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `javascript`                                         | Use `javascript.overrides` to customize individual rules. You can't disable JavaScript rules as a group.                                                                                       |
+| `typescript: true \| false`                          | Keep the boolean. With `false`, the factory applies JavaScript rules to TypeScript and component files.                                                                                        |
+| `typescript.tsconfigPath`, `typescript.erasableOnly` | Remove both options. Keep your `tsconfig.json` and project references. The backend resolves the project automatically.                                                                         |
+| `node`                                               | Keep the boolean or pass `{ overrides }`. The factory enables Node.js rules by default. Setting `node: false` leaves browser and Node.js globals available.                                    |
+| `react`, `nextjs`                                    | Keep the booleans or pass `{ files, overrides }`. The factory detects React from `react` or `react-dom` and Next.js from `next`.                                                               |
+| `jsx`                                                | Use `jsx.a11y` for accessibility rules. The factory enables them when either React or Vue is enabled. Set `jsx: false` to disable them.                                                        |
+| `vue.a11y`, `vue.vueVersion`, `vue.sfcBlocks`        | Remove or comment them, because the support for vue template linting is still in progress now.                                                                                                 |
+| `test`                                               | Use `jest` and `vitest` separately. Each accepts a boolean or `{ files, overrides }`. If you use both runners, [split their file patterns](./configuration.md#exceptions-for-jest-and-vitest). |
+| `svelte`, `astro`, `componentExts`                   | Remove or comment these options. Oxlint extracts scripts from Svelte and Astro files and frontmatter from Astro pages, and the support for the template linting is still in progress now.      |
 
 ### Project Settings
 
