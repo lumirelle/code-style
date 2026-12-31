@@ -106,6 +106,9 @@ The following options are accepted by the `oxlint()` factory for explicit toggle
 
 Set `typeAware: true` to enable type-aware linting. Add `typeCheck: true` if you also want TypeScript compiler diagnostics. [Oxlint rejects either option in a nested config](https://oxc.rs/docs/guide/usage/linter/nested-config.html#what-to-expect), even if you set it to `false`.
 
+> [!NOTE]
+> If CI or local checks run Oxlint only on files changed in Git, `typeCheck` can miss type errors in unchanged files, such as errors caused by changes to their dependencies. In that case, disable `typeCheck` and run a full, separate type-check command such as `tsrs --noEmit`.
+
 If you use this package in a nested config, you must use this package in the root config too: some rules are dynamically enabled/disabled based on the type aware linting status, and the root and nested configs need a compatible registry protocol and a shared JavaScript context to select the same rules.
 See [Type-Aware Linting](./type-aware.md) for backend setup and known limits.
 
