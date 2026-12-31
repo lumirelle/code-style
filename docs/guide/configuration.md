@@ -129,6 +129,7 @@ JavaScript rules apply to `.js`, `.jsx`, `.mjs`, and `.cjs` files. When TypeScri
 Otherwise, those files use JavaScript rules. Node.js rules cover all of these extensions.
 
 Changing `vue.files` limits Vue-specific checks without changing the language rules for `.vue` files.
+For example, if you set `vue: { files: ['apps/web/**/*.vue'] }`, Vue-specific rules only check `.vue` files under `apps/web`. A `.vue` file under `packages/ui` still receives the JavaScript or TypeScript language rules, depending on whether TypeScript is enabled, but it is no longer checked by Vue-specific rules.
 When both Vue and TypeScript are enabled, `lumirelle/typescript/vue` disables JavaScript-only rules such as `no-undef` in every `.vue` file.
 See [Components](./components.md) for projects that use both languages.
 
