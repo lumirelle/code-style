@@ -273,7 +273,21 @@ Pass the desired value to `oxlint({ typeAware: ... })` if nested configs should 
 
 ### Customize Formatting Behavior
 
-Compared to the default value of oxfmt, `oxfmt()` uses a **print width of 120, omits semicolons, prefers single quotes, places wrapped operators at the start of the line, and sorts Tailwind CSS classes. It also sorts imports within blank-line partitions (`partitionByNewline: true`) without adding blank lines between groups (`newlinesBetween: false`).**
+By default, `oxfmt()` uses the following options:
+
+```json
+{
+  "printWidth": 120,
+  "semi": false,
+  "singleQuote": true,
+  "experimentalOperatorPosition": "start",
+  "sortTailwindcss": true,
+  "sortImports": {
+    "partitionByNewline": true,
+    "newlinesBetween": false
+  }
+}
+```
 
 Below example changes the spacing while keeping the sorting blank-line partitions.
 
