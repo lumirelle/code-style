@@ -43,9 +43,9 @@ Keep your language, framework, and test runner dependencies. The factory reads `
 
 ## Tool Imports
 
-Replace imports from `./eslint` and `./oxlint` with a named import from `@lumirelle/code-style/oxlint`.
+**Breaking change:** `@lumirelle/code-style` no longer exports anything from the package root. The `/oxlint` and `/oxfmt` entry points provide named exports only.
 
-**Breaking change:** The package no longer has a default export. Change `import oxlint` to `import { oxlint }` and keep `export default oxlint()` in your config file. Import types such as `OxlintOptions`, `Rules`, and `TargetOptions` from `@lumirelle/code-style/oxlint` as well.
+Replace imports from `./eslint` and `./oxlint` with `import { oxlint } from '@lumirelle/code-style/oxlint'`. Import types such as `OxlintOptions`, `Rules`, and `TargetOptions` from the same path. Keep `export default oxlint()` in your config file.
 
 For example, this root config enables type-aware linting and compiler diagnostics, ignores test fixtures, and disables one TypeScript rule:
 

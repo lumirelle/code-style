@@ -28,7 +28,7 @@ We recommend keeping `skipLibCheck: true`, as in our TypeScript configs. Checkin
 
 ## Tool Entries and Factories
 
-Import each factory and its types from the corresponding tool subpath. If you previously imported from `@lumirelle/code-style`, switch to `/oxlint` or `/oxfmt`. Call each factory without arguments to use the defaults:
+Import each factory and its types from the corresponding tool subpath. Call the factory without arguments to use the defaults:
 
 ```ts
 // oxlint.config.ts
