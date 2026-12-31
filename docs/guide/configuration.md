@@ -22,10 +22,6 @@ pnpm add -D tsrs
 npm install -D tsrs
 ```
 
-### TypeScript Declaration Checks
-
-We recommend keeping `skipLibCheck: true`, as in our TypeScript configs. Checking every declaration file can slow down type checking, especially in large projects. Errors within a dependency's declarations or conflicts between dependencies can also cause your project's type check to fail. With `skipLibCheck` enabled, TypeScript still uses those declarations to check how your code calls each API.
-
 ## Tool Entries and Factories
 
 Import each factory and its types from the corresponding tool subpath. Call the factory without arguments to use the defaults:
