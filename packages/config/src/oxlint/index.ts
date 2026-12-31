@@ -1,6 +1,7 @@
 import type { Composer } from '@oxlint-flat-config/composer'
 import { composer } from '@oxlint-flat-config/composer'
 import type { ConfigInput } from 'oxlint-flat-config'
+import { ensurePeer } from '../peer.ts'
 import { createBlocks } from './blocks.ts'
 import { resolveProject } from './project.ts'
 import { findCallerConfigLocation, selectTypeAware } from './semantic.ts'
@@ -28,6 +29,7 @@ type Awaitable<T> = T | Promise<T>
  * @returns A thenable Composer of named blocks resolving to a native Oxlint config.
  */
 export function oxlint(options: OxlintOptions = {}, ...userConfigs: Awaitable<ConfigInput>[]): Composer {
+  ensurePeer('oxlint')
   const location = findCallerConfigLocation()
   const typeAwareMode = selectTypeAware(location, options.typeAware)
   return composer(...createBlocks(options, resolveProject(location), typeAwareMode), ...userConfigs)

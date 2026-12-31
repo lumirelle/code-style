@@ -22,7 +22,7 @@ Choose the example closest to your project. The [playground][playground] explain
 
 ## Dependency Changes
 
-Remove the old plugin bundles and install `@lumirelle/code-style` with its required peers, `oxlint >=1.98.0` and `oxfmt >=0.64.0`. Remove ESLint only if no other part of your project uses it.
+Remove the old plugin bundles and install `@lumirelle/code-style` with `oxlint >=1.98.0` for linting and `oxfmt >=0.64.0` for formatting. Omit either tool if you do not use it. Remove ESLint only if no other part of your project uses it.
 
 ```sh
 aube remove -D @lumirelle/linter-plugins-eslint @lumirelle/linter-plugins-oxlint eslint

@@ -100,6 +100,49 @@ describe('the packed package artifact', () => {
     rmSync(scratch, { recursive: true, force: true })
   })
 
+  it.each([
+    ['oxfmt', { oxfmt: '0.64.0' }],
+    ['oxlint', { oxlint: OXLINT_VERSION }],
+    ['neither', {}],
+  ] as const)(
+    'loads the root with %s installed',
+    (tool, peers) => {
+      const consumer = join(scratch, tool)
+      mkdirSync(consumer, { recursive: true })
+      const dependencies: Record<string, string> = {
+        ...peers,
+        '@lumirelle/code-style': `file:${packWithAube().replaceAll('\\', '/')}`,
+      }
+      writeFileSync(join(consumer, 'package.json'), JSON.stringify({ private: true, dependencies }))
+      writeFileSync(join(consumer, '.npmrc'), 'minimum-release-age=0\n')
+      runAube(['install', '--prefer-offline', '--ignore-scripts', '--dir', consumer], consumer)
+
+      const result = spawnSync(
+        process.execPath,
+        [
+          '--input-type=module',
+          '-e',
+          `
+      import assert from 'node:assert/strict'
+      import * as config from '@lumirelle/code-style'
+      assert.ok(import.meta.resolve('@lumirelle/code-style/ts').endsWith('/tsconfig.ts.json'))
+      for (const name of ['oxlint', 'oxfmt']) {
+        if (name === '${tool}') {
+          assert.ok(await config[name]())
+        } else {
+          assert.throws(() => import.meta.resolve(name), { code: 'ERR_MODULE_NOT_FOUND' })
+          assert.throws(() => config[name](), new RegExp('Install "' + name + '"'))
+        }
+      }
+    `,
+        ],
+        { cwd: consumer, encoding: 'utf8' },
+      )
+      expect(result.status, result.stderr).toBe(0)
+    },
+    60_000,
+  )
+
   it('installs the tarball and runs both tools from a consumer at the Oxfmt peer minimum', () => {
     const tarball = packWithAube()
     const packed = packedManifestFromTarball(tarball)

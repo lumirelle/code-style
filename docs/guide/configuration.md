@@ -2,7 +2,7 @@
 
 ## Installation
 
-`@lumirelle/code-style` requires both `oxlint >=1.98.0` and `oxfmt >=0.64.0` as peer dependencies:
+Oxlint and Oxfmt are optional peers. Each factory checks for its own tool when called and throws an installation hint if it is missing. Install `oxlint >=1.98.0` for `oxlint()`, `oxfmt >=0.64.0` for `oxfmt()`, or both:
 
 ```sh
 aube add -D @lumirelle/code-style oxlint oxfmt
@@ -21,6 +21,12 @@ pnpm add -D tsrs
 # Or use npm
 npm install -D tsrs
 ```
+
+### TypeScript Declaration Checks
+
+We recommend keeping `skipLibCheck: true`, as in our TypeScript configs. Checking every declaration file can slow down type checking, especially in large projects. Errors within a dependency's declarations or conflicts between dependencies can also cause your project's type check to fail. With `skipLibCheck` enabled, TypeScript still uses those declarations to check how your code calls each API.
+
+The root entry's declarations reference both Oxlint and Oxfmt. For example, if you install only Oxfmt and set `skipLibCheck: false`, TypeScript may report `TS2307: Cannot find module 'oxlint'` even though `oxfmt()` works at runtime. The same applies to an Oxlint-only installation. If you need to check declaration files, install both tools to resolve these missing imports.
 
 ## Root Entry and Factory
 

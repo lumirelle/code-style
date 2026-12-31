@@ -66,6 +66,12 @@
     "typescript": ">=7.1.0"
   },
   "peerDependenciesMeta": {
+    "oxfmt": {
+      "optional": true
+    },
+    "oxlint": {
+      "optional": true
+    },
     "typescript": {
       "optional": true
     }
