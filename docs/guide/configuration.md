@@ -165,7 +165,7 @@ export default oxlint({
 
 The factory disables `max-nested-callbacks`, `no-unused-expressions`, `node/no-top-level-await` & `typescript/explicit-function-return-type` in test files.
 
-These exceptions apply to the default test file patterns and any enabled runner's custom file patterns. Changing a runner's `files` keeps the exceptions on conventional test files, even if they are not included in any runner's file patterns.
+These exceptions apply to the default test file patterns and any enabled runner's custom file patterns. Changing a runner's `files` keeps the exceptions on default test files, even if they are not included in any runner's file patterns.
 
 ### Ignores
 
