@@ -62,7 +62,7 @@ To determine which tools your project uses and enable the corresponding rules by
 | React and React performance | `react`      | When `package.json` lists `react` or `react-dom`                       |
 | Next.js                     | `nextjs`     | When `package.json` lists `next`                                       |
 | Vue                         | `vue`        | When `package.json` lists `vue`                                        |
-| JSX                         | `jsx`        | When either React or Vue is enabled                                    |
+| JSX                         | `jsx`        | When either React or Vue is enabled, explicitly or by detection        |
 | JSX accessibility           | `jsx.a11y`   | When JSX is enabled                                                    |
 | Node.js                     | `node`       | By default, unless you set `node: false`                               |
 | Jest                        | `jest`       | When `package.json` lists `jest`                                       |
