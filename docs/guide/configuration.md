@@ -133,7 +133,7 @@ See [Components](./components.md) for projects that use both languages.
 
 Oxlint treats `.mjs` and `.mts` as ES modules and `.cjs` and `.cts` as CommonJS. For `.js`, `.jsx`, `.ts`, and `.tsx` files, the factory selects CommonJS rules only if the nearest `package.json` declares `"type": "commonjs"`. Otherwise, it selects ES module rules.
 
-### Scripts, Command-Line Tools, and Configuration Files
+### Exceptions for Scripts, Command-Line Tools, and Configuration Files
 
 The factory disables `no-console`, `node/no-top-level-await`, and `unicorn/no-process-exit` in JavaScript and TypeScript files under any `scripts/` or `cli/` directory, and in files named `cli` with a source extension such as `cli.js` or `cli.mts`.
 
@@ -141,17 +141,17 @@ The same exceptions apply to `*.config.<ext>` and `*.config.*.<ext>` files, incl
 
 The factory also disables `typescript/explicit-function-return-type` for scripts and configuration files.
 
-### Declaration and CommonJS Files
+### Exceptions for Declaration and CommonJS Files
 
 Declaration files (`.d.ts`, `.d.mts`, `.d.cts`) always skip `no-unused-vars` and `no-underscore-dangle`. `typescript/no-require-imports` only applies to TypeScript ES modules, so `.js`, `.cjs`, and `.cts` files can use `require()`.
 
-### Next.js Route Exports
+### Exceptions for Next.js Route Exports
 
 The factory allows exports such as `metadata` and `revalidate` only in files that match all three patterns: the React scope, the Next.js scope, and `**/app/**/{page,layout,route}.{jsx,tsx}`.
 
 For example, `app/page.tsx` can export `metadata`, but `app/components/Card.tsx` still has to follow `react/only-export-components`.
 
-### Jest and Vitest
+### Exceptions for Jest and Vitest
 
 If you enable both runners, both sets of rules apply to the same test files by default.
 To check each suite with its own runner, give each one a separate `files` pattern:
