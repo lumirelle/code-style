@@ -70,7 +70,7 @@ To determine which tools your project uses and enable the corresponding rules by
 
 If the factory can't find a `package.json`, it enables only JavaScript and Node.js rules by default.
 
-Each nested config detects dependencies independently.
+Nested configs are typically used in monorepos to apply different configurations to individual packages. Each nested config detects dependencies independently.
 The factory looks for the calling config in the call stack, so changing your working directory doesn't change which `package.json` a given config uses.
 See [Scripts and Wrappers](./usage.md#scripts-and-wrappers) if you call `oxlint()` from a helper.
 
