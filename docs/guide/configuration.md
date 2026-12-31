@@ -96,7 +96,7 @@ The following options are accepted by the `oxlint()` factory for explicit toggle
 
 - `type` accepts `'lib'` (default) or `'app'`. In app projects, `typescript/explicit-function-return-type` and `typescript/explicit-module-boundary-types` are disabled by default. Explicit overrides can re-enable them.
 - `javascript` accepts only an object with `overrides`. You can't disable JavaScript rules as a group.
-- `node` accepts a boolean or `ModuleOptions` with `overrides`. Setting `node: false` leaves browser and Node.js globals available.
+- `node` accepts a boolean or `ModuleOptions` with `overrides`. Setting `node: false` disables Node.js rules while leaving Node.js and browser globals available.
 - `typescript` accepts a boolean or `TypeScriptOptions` with `overrides` and `overridesTypeAware`.
 - `react`, `nextjs`, `vue`, `jest`, and `vitest` each accept a boolean or `TargetOptions` with `files` and `overrides`.
 - `jsx` accepts a boolean or `JsxOptions`.
