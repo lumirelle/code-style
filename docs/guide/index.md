@@ -11,14 +11,14 @@ Lumirelle's Oxlint, Oxfmt and TypeScript configurations.
 
 Install only the tools you use: `oxlint >=1.98.0` for `oxlint()`, `oxfmt >=0.64.0` for `oxfmt()`, and `typescript >=7.1.0` for the TypeScript configs. All three are optional peers.
 
-To use both Oxlint and Oxfmt, run:
+To use Oxlint, Oxfmt and TypeScript, run:
 
 ```sh
-aube add -D @lumirelle/code-style oxlint oxfmt
+aube add -D @lumirelle/code-style oxlint oxfmt typescript
 # Or use pnpm
-pnpm add -D @lumirelle/code-style oxlint oxfmt
+pnpm add -D @lumirelle/code-style oxlint oxfmt typescript
 # Or use npm
-npm install -D @lumirelle/code-style oxlint oxfmt
+npm install -D @lumirelle/code-style oxlint oxfmt typescript
 ```
 
 ### Oxlint Setup
