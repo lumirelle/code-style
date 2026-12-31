@@ -75,10 +75,6 @@ For React projects. It extends `@lumirelle/code-style/ts`.
 > [!NOTE]
 > The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the language level to **ES2022** to [align with Vite's default build target](https://vite.dev/config/build-options.html#build-target).
 
-## Declaration Checks
-
-The shared configs enable `skipLibCheck: true`. We recommend keeping it enabled in your project. Checking every declaration file can slow down type checking, especially in large projects. Errors within a dependency's declarations or conflicts between dependencies can also cause your project's type check to fail. With `skipLibCheck` enabled, TypeScript still uses those declarations to check how your code calls each API.
-
 ## Usage
 
 1. Install `@lumirelle/code-style` and the referenced type packages you need:
@@ -115,6 +111,10 @@ The shared configs enable `skipLibCheck: true`. We recommend keeping it enabled 
    - [Application](https://github.com/lumirelle/code-style/tree/main/packages/config/examples/app): Application.
      - [Vue](https://github.com/lumirelle/code-style/tree/main/packages/config/examples/app/vue)
      - [React](https://github.com/lumirelle/code-style/tree/main/packages/config/examples/app/react)
+
+## Declaration Checks
+
+The shared configs enable `skipLibCheck: true`. We recommend keeping it enabled in your project. Checking every declaration file can slow down type checking, especially in large projects. Errors within a dependency's declarations or conflicts between dependencies can also cause your project's type check to fail. With `skipLibCheck` enabled, TypeScript still uses those declarations to check how your code calls each API.
 
 ## Migrating from `@lumirelle/tsconfig`
 
