@@ -1,4 +1,4 @@
-# Configuration
+# Oxlint & Oxfmt Configuration
 
 ## Installation
 

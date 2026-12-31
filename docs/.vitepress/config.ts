@@ -13,7 +13,7 @@ const GUIDE: DefaultTheme.NavItemWithLink[] & DefaultTheme.SidebarItem[] = [
     link: '/guide/',
   },
   {
-    text: 'Configuration',
+    text: 'Oxlint & Oxfmt Configuration',
     link: '/guide/configuration',
   },
   {

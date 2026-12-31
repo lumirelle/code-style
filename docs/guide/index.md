@@ -63,7 +63,7 @@ Use `@lumirelle/code-style/vue` for Vue applications or `@lumirelle/code-style/r
 
 ## Next Steps
 
-- [Configuration](./configuration.md) shows how to override individual rules, change file patterns, and ignore generated files.
+- [Oxlint & Oxfmt Configuration](./configuration.md) shows how to override individual rules, change file patterns, and ignore generated files.
 - [TypeScript Config](./typescript.md) explains the shared `tsconfig.json` fragments.
 - [Type-Aware Linting](./type-aware.md) explains how to enable checks that need type information and how to share that setting across a workspace.
 - [Components](./components.md) covers which parts of Vue, Svelte, and Astro files Oxlint checks.
