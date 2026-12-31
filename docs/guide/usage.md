@@ -39,9 +39,32 @@ See [Editor and LSP Setup](./migrating-from-linter-config.md#editor-and-lsp-setu
 
 ## Scripts and Wrappers
 
-Call `oxlint()` directly in `oxlint.config.ts` when possible.
-The factory looks for the config file in the call stack.
-If a wrapper hides that file, the factory may look for `package.json` relative to the wrapper instead.
+Call `oxlint()` directly in `oxlint.config.ts` when possible. The factory looks for the config file in the call stack. By default, dependency detection uses the file where `oxlint()` is actually called, so if a wrapper hides that file, the factory may look for `package.json` relative to the wrapper instead.
+
+For example, a monorepo may wrap the factory in a shared helper:
+
+```ts
+// packages/lint-config/index.ts
+export function createLintConfig() {
+  return oxlint()
+}
+```
+
+```ts
+// apps/web/oxlint.config.ts
+import { createLintConfig } from '@acme/lint-config'
+
+export default createLintConfig()
+```
+
+Here, `oxlint()` runs in `packages/lint-config/index.ts`, so the factory may read `packages/lint-config/package.json` instead of `apps/web/package.json`. The app's `react` dependency is not detected, while a `vitest` dependency in the shared package enables Vitest rules for every app that uses it.
+
+The same issue can happen when a shared script calls the factory, a config factory calls another helper before calling `oxlint()`, or a wrapper applies common `ignores` and `overrides`. To keep dependency detection tied to each project:
+
+1. Call `oxlint()` directly in the project's own `oxlint.config.ts`.
+2. Pass explicit options in the wrapper, such as `oxlint({ react: true, vitest: false })`.
+3. If a shared module provides a getter or creates the config when imported, defer the `oxlint()` call until the project's config file invokes it, rather than running the factory when the shared module loads.
+
 If you invoke Oxlint through a script, make sure the script forwards `--type-aware`.
 
 ## Monorepo Workflows
