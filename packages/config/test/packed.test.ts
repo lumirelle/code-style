@@ -136,7 +136,12 @@ describe('the packed package artifact', () => {
       }
     `,
         ],
-        { cwd: consumer, encoding: 'utf8' },
+        {
+          cwd: consumer,
+          encoding: 'utf8',
+          // Never let a missing peer fall back to a CLI from the development workspace.
+          env: { ...process.env, PATH: dirname(process.execPath), NODE_PATH: '' },
+        },
       )
       expect(result.status, result.stderr).toBe(0)
     },

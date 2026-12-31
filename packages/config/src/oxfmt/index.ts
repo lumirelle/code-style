@@ -1,7 +1,7 @@
 import type { OxfmtConfig } from 'oxfmt'
 import type { IgnorePatterns } from '../ignores.ts'
 import { resolveIgnores } from '../ignores.ts'
-import { ensurePeer } from '../peer.ts'
+import { missingPeer } from '../peer.ts'
 
 // Key remapping preserves known properties alongside Oxfmt's string index signature.
 export type OxfmtOptions = {
@@ -13,7 +13,8 @@ export type OxfmtOptions = {
 
 /** Creates a native Oxfmt configuration with shared formatting and file exclusions. */
 export function oxfmt({ ignorePatterns, ...options }: OxfmtOptions = {}): OxfmtConfig {
-  ensurePeer('oxfmt')
+  const error = missingPeer('oxfmt')
+  if (error) throw error
   const { sortImports, ...settings } = structuredClone(options)
   return {
     printWidth: 120,

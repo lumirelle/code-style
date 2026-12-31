@@ -1,5 +1,4 @@
-import type { FlatConfigItem } from 'oxlint-flat-config'
-import { globalIgnores } from 'oxlint-flat-config'
+import type { FlatConfigItem, globalIgnores as createGlobalIgnores } from 'oxlint-flat-config'
 import { resolveIgnores } from '../ignores.ts'
 import { jsxA11yOptions, moduleOptions, resolveActivation } from './activation.ts'
 import type { PackageManifest } from './project.ts'
@@ -113,6 +112,7 @@ export function createBlocks(
   options: OxlintOptions,
   manifest: PackageManifest,
   typeAwareMode: boolean,
+  globalIgnores: typeof createGlobalIgnores,
 ): FlatConfigItem[] {
   const targets = resolveActivation(options, manifest)
   const commonjs = manifest.type === 'commonjs'
