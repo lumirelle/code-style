@@ -53,7 +53,7 @@ You can also import `OxfmtConfig` and `OxfmtOptions` from `@lumirelle/code-style
 
 ### Activation and Detection
 
-The factory looks for the nearest `package.json` starting in the directory that contains the calling config. It checks both `dependencies` and `devDependencies`.
+To determine which tools your project uses and enable the corresponding rules by default, the factory looks for the nearest `package.json` starting in the directory that contains the calling config. It checks both `dependencies` and `devDependencies`.
 
 | Rules                       | Option       | When the Factory Enables the Rules                                     |
 | --------------------------- | ------------ | ---------------------------------------------------------------------- |
