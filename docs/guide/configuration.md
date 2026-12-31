@@ -305,7 +305,7 @@ export default oxfmt({
 })
 ```
 
-Like [Oxlint's `ignores`](#ignores), custom `ignorePatterns` array appends to a default global exclusions. You can use the function form `oxfmt({ ignorePatterns: () => [] })` to clear the shared list or do something esle fun.
+Like [Oxlint's `ignores`](#ignores), a custom `ignorePatterns` array appends to the default ignore list. You can use the function form `oxfmt({ ignorePatterns: () => [] })` to clear the shared list or do something else.
 
 > [!Note]
 > Oxfmt has it's built-in ignore list, please refer to [the official documentation](https://oxc.rs/docs/guide/usage/formatter/ignore-files.html).

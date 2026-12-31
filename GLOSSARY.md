@@ -26,7 +26,7 @@ The flat options that select **Targets** and customize the **Oxlint factory**'s 
 _Avoid_: Source options, shared config
 
 **Oxfmt options**:
-The native formatting and file selection settings a project supplies to the **Oxfmt factory**, with additional support for an **Ignore list** callback.
+The native formatting and file selection settings a project supplies to the **Oxfmt factory**, with additional support for a **Default ignore list** callback.
 
 **Named block**:
 One named native Oxlint configuration object emitted by the **Oxlint factory**, such as `lumirelle/javascript`, `lumirelle/typescript` or `lumirelle/vitest`. Composer operations address blocks by this stable name.
@@ -48,10 +48,10 @@ _Avoid_: auto-activation, workspace crawl
 The reviewed Oxlint rule selection, including conditional rules, severities and options.
 _Avoid_: generated table, rule map, coverage report
 
-**Ignore list**:
+**Default ignore list**:
 The default file exclusions shared by the **Oxlint factory** and **Oxfmt factory**.
 In both tools, an array extends the list and a callback replaces it with its return value.
-_Avoid_: gitignore module, exclude globs
+_Avoid_: default global exclusions, ignore list, gitignore module, exclude globs
 
 **Semantic linting**:
 Type-aware Oxlint checking controlled by the root-only `typeAware` option, an exact `--type-aware` CLI token before `--`, and a compatible backend such as `tsrs` or `oxlint-tsgolint`. `typeCheck` adds compiler diagnostics without selecting semantic rules.
