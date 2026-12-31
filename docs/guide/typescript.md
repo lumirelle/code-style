@@ -72,7 +72,8 @@ For React projects. It extends `@lumirelle/code-style/ts`.
 }
 ```
 
-The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the language level to **ES2022** to [align with Vite's default build target](https://vite.dev/config/build-options.html#build-target).
+> [!NOTE]
+> The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the language level to **ES2022** to [align with Vite's default build target](https://vite.dev/config/build-options.html#build-target).
 
 ## Declaration Checks
 
