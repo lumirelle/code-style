@@ -175,7 +175,7 @@ Pass an array to extend the [default ignore list](https://github.com/lumirelle/c
 export default oxlint({ ignores: ['generated/**'] })
 ```
 
-To replace the list, pass a callback. It receives a fresh copy of the defaults. This example removes `**/dist` and keeps the other patterns:
+To replace the default list, pass a callback. It receives a fresh copy of the defaults. This example removes `**/dist` and keeps the other patterns:
 
 ```ts
 export default oxlint({
