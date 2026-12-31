@@ -34,7 +34,7 @@ export default oxlint()
 
 Run `oxlint` from the project root.
 
-The factory reads the nearest `package.json` to decide which rules to enable. For example, if your project lists `react` and `vitest` as `dependencies` or `devDependencies`, Oxlint will checks React components and Vitest tests without any extra configuration.
+The factory reads the nearest `package.json` to decide which rules to enable by default. For example, if your project lists `react` and `vitest` as `dependencies` or `devDependencies`, Oxlint will checks React components and Vitest tests without any extra configuration.
 
 ### Oxfmt Setup
 
