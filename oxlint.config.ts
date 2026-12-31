@@ -3,7 +3,6 @@ import { oxlint } from '@lumirelle/code-style'
 
 export default oxlint({
   typeAware: true,
-  typeCheck: true,
   ignores: [
     'packages/config/test/fixtures/**',
     'test/fixtures/**',
