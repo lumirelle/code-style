@@ -11,13 +11,66 @@
 
 For TypeScript projects.
 
+```json
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "moduleDetection": "force",
+    "module": "preserve",
+    "resolveJsonModule": true,
+    "allowArbitraryExtensions": true,
+    "allowImportingTsExtensions": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  }
+}
+```
+
 ### `@lumirelle/code-style/vue`
 
-For Vue projects. Sets `jsx` to `preserve`, `jsxImportSource` to `vue`, limits `lib` to `ES2022` and `DOM`, and configures `@vue/content-mapper` for `.vue` files and VitePress `.vue.md` files. Run TypeScript or `tsrs` with `--runExternalCode` to enable the content mapper.
+For Vue projects. It extends `@lumirelle/code-style/ts` and configures `@vue/content-mapper` for `.vue` files and VitePress `.vue.md` files. Run TypeScript or `tsrs` with `--runExternalCode` to enable the content mapper.
+
+```json
+{
+  "extends": "@lumirelle/code-style/ts",
+  "contentMappers": [
+    {
+      "package": "@vue/content-mapper",
+      "extensions": [".vue"]
+    },
+    {
+      "package": "@vue/content-mapper",
+      "extensions": [".vue.md"],
+      "options": {
+        "format": "vitepress"
+      }
+    }
+  ],
+  "compilerOptions": {
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+    "lib": ["ES2022", "DOM"]
+  }
+}
+```
 
 ### `@lumirelle/code-style/react`
 
-For React projects. Sets `jsx` to `react-jsx` and limits `lib` to `ES2022` and `DOM`.
+For React projects. It extends `@lumirelle/code-style/ts`.
+
+```json
+{
+  "extends": "@lumirelle/code-style/ts",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM"]
+  }
+}
+```
 
 The `vue` and `react` configs assume [Vite](https://vitejs.dev/) and limit the language level to **ES2022** to [align with Vite's default build target](https://vite.dev/config/build-options.html#build-target).
 
