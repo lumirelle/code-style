@@ -128,8 +128,7 @@ The `files` option replaces the default scope for a set of rules. It also change
 JavaScript rules apply to `.js`, `.jsx`, `.mjs`, and `.cjs` files. When TypeScript is enabled, TypeScript rules apply to `.ts`, `.tsx`, `.mts`, `.cts`, `.vue`, `.svelte`, and `.astro` files.
 Otherwise, those files use JavaScript rules. Node.js rules cover all of these extensions.
 
-Changing `vue.files` only changes which files receive Vue-specific rules. The JavaScript and TypeScript rule scopes described above remain unchanged.
-For example, if you set `vue: { files: ['apps/web/**/*.vue'] }`, Vue-specific rules only check `.vue` files under `apps/web`. A `.vue` file under `packages/ui` still receives the JavaScript or TypeScript language rules, depending on whether TypeScript is enabled, but it is no longer checked by Vue-specific rules.
+For example, if you set `vue: { files: ['apps/web/**/*.vue'] }`, Vue-specific rules only check `.vue` files under `apps/web`. `.vue` files under `packages/ui` don't receive Vue-specific rules.
 When both Vue and TypeScript are enabled, `lumirelle/typescript/vue` disables JavaScript-only rules such as `no-undef` in every `.vue` file.
 See [Components](./components.md) for projects that use both languages.
 
