@@ -100,7 +100,7 @@ The following options are accepted by the `oxlint()` factory for explicit toggle
 - `typescript` accepts a boolean or `TypeScriptOptions` with `overrides` and `overridesTypeAware`.
 - `react`, `nextjs`, `vue`, `jest`, and `vitest` each accept a boolean or `TargetOptions` with `files` and `overrides`.
 - `jsx` accepts a boolean or `JsxOptions`.
-  - `jsx.a11y` accepts a boolean or `TargetOptions`. Passing `true` or an option object enables accessibility rules unless `jsx.a11y` is `false`. Both `jsx: false` and `jsx: { a11y: false }` disable the a11y rules.
+  - `jsx.a11y` is the only field of `JsxOptions`, and accepts a boolean or `TargetOptions`. Passing `true` or an option object enables accessibility rules unless `jsx.a11y` is `false`. Both `jsx: false` and `jsx: { a11y: false }` disable the a11y rules.
 
 ### Type-Aware Options
 
