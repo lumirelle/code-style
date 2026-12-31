@@ -111,6 +111,9 @@ export default defineConfig({
   cleanUrls: true,
 
   vite: {
+    optimizeDeps: {
+      include: ['@shikijs/vitepress-twoslash/client'],
+    },
     resolve: {
       tsconfigPaths: true,
     },
