@@ -169,7 +169,7 @@ These exceptions apply to the default test file patterns and any enabled runner'
 
 ### Ignores
 
-Pass an array to extend the [default ignore list](https://github.com/antfu/eslint-config/blob/v9.5.1/src/globs.ts), which the package adapts from `GLOB_EXCLUDE` in `@antfu/eslint-config` v9.5.1:
+Pass an array to extend the [default ignore list](https://github.com/lumirelle/code-style/blob/main/packages/config/src/ignores.ts), which the package adapts from `GLOB_EXCLUDE` in `@antfu/eslint-config` v9.5.1:
 
 ```ts
 export default oxlint({ ignores: ['generated/**'] })
