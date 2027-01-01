@@ -1,7 +1,7 @@
 # Type-Aware Linting
 
 > [!NOTE]
-> If you use this package's `tsconfig` configs and enable Oxlint's type-aware linting, see [Content Mappers](#content-mappers) for the required external-code setting.
+> If you use the `@lumirelle/code-style/vue` TypeScript config and enable Oxlint's type-aware linting, see [Content Mappers](#content-mappers) for the required external-code setting.
 
 To catch mistakes that require type information, such as an unhandled promise, install `tsrs` (recommended) or `oxlint-tsgolint` alongside Oxlint. Then enable `typeAware` in your root config:
 
