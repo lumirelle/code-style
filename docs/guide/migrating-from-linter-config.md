@@ -97,7 +97,7 @@ Move `typeAware` and `typeCheck` to the top level and use the `typescript/` rule
 You can drop `tsconfigPath`:
 
 ```ts
-// oxlint.config.ts
+// After: oxlint.config.ts
 import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
@@ -191,7 +191,7 @@ export default oxlint({
 Use `overrides.typescript` for the first rule and `typescript.overridesTypeAware` for the type-aware rule:
 
 ```ts
-// oxlint.config.ts
+// After: oxlint.config.ts
 import { oxlint } from '@lumirelle/code-style/oxlint'
 
 export default oxlint({
