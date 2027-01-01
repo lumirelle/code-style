@@ -61,13 +61,17 @@ export default oxlint({
 })
 ```
 
-In a nested package, call the same factory without the root options:
+In a nested package, call the same factory without the root-only `typeAware` and `typeCheck` options. You can still pass any other options, such as `type`, `react`, or `overrides`:
 
 ```ts
 // packages/web/oxlint.config.ts
 import { oxlint } from '@lumirelle/code-style/oxlint'
 
-export default oxlint()
+export default oxlint({
+  type: 'app',
+  react: true,
+  overrides: { typescript: { 'typescript/no-explicit-any': 'warn' } },
+})
 ```
 
 ## Removing Shared Configuration
