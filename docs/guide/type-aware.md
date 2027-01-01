@@ -21,7 +21,7 @@ export default oxlint({
 - `typeCheck: true` also asks Oxlint to report TypeScript compiler diagnostics. For example, assigning a string to a number can produce `typescript/TS2322` alongside lint findings such as `typescript/no-floating-promises`.
 
 Set these options only in the root config. [Oxlint rejects either option in a nested config](https://oxc.rs/docs/guide/usage/linter/nested-config.html#what-to-expect),
-even if you set it to `false`. The factory includes only the options you specify. If you omit both, it leaves out the `lumirelle/type-aware` block.
+even if you set it to `false`. If you omit both, it leaves out the `lumirelle/type-aware` block.
 
 For a single run, use `oxlint --type-aware .` or `oxlint --type-aware --type-check .`. The factory can recognizes `--type-aware` as a separate argument before the first `--`, even if the config sets `typeAware: false`.
 
