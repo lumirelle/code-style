@@ -33,7 +33,7 @@ Both commands require a [type-aware backend](./type-aware.md#backend-selection).
 
 Oxlint's language server looks for a config relative to the file you're editing, even if your editor starts the server outside the workspace.
 
-To use the same type-aware rules in your editor and on the command line, set `typeAware` in the root config and leave `oxc.typeAware` unset in VS Code. An editor setting can change how Oxlint runs without changing which rules the factory selects for nested configs.
+To use the same type-aware rules in your editor and on the command line, set `typeAware` in the root config and leave `oxc.typeAware` unset in your LSP config. An editor setting can change how Oxlint runs without changing which rules the factory selects for nested configs.
 
 See [Editor and LSP Setup](./migrating-from-linter-config.md#editor-and-lsp-setup) for VS Code settings and [Known Limits](./type-aware.md#known-limits) for details about config reloads.
 
