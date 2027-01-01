@@ -45,7 +45,7 @@ When you disable type-aware linting, the configuration re-enables the fallback r
 
 ## Backend Selection
 
-The version of `oxlint` this package used requires `tsrs` 7.1.0 or later, or `oxlint-tsgolint` 7.1.2000. If you install both, Oxlint prefers `tsrs-lint` (which is bundled with `tsrs` package). To try a specific backend, set `OXLINT_TSGOLINT_PATH` to its executable.
+The version of `oxlint` this package used requires `tsrs` 7.1.0 or later, or `oxlint-tsgolint` 7.1.2000 or later. If you install both, Oxlint prefers `tsrs-lint` (which is bundled with `tsrs` package). To try a specific backend, set `OXLINT_TSGOLINT_PATH` to its executable.
 
 Oxlint needs a backend only for type-aware runs and reports an error if it can't find one.
 
