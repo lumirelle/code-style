@@ -129,7 +129,7 @@ JavaScript rules apply to `.js`, `.jsx`, `.mjs`, and `.cjs` files. When TypeScri
 Otherwise, those files use JavaScript rules. Node.js rules cover all of these extensions.
 
 When both Vue and TypeScript are enabled, `lumirelle/typescript/vue` disables JavaScript-only rules such as `no-undef` in every `.vue` file.
-See [Components](./components.md) for projects that use both languages.
+See [Vue, Svelte, and Astro Files](./components.md) for projects that use both languages.
 
 Oxlint treats `.mjs` and `.mts` as ES modules and `.cjs` and `.cts` as CommonJS. For `.js`, `.jsx`, `.ts`, and `.tsx` files, the factory selects CommonJS rules only if the nearest `package.json` declares `"type": "commonjs"`. Otherwise, it selects ES module rules.
 

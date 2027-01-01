@@ -349,7 +349,7 @@ export default oxlint(
 )
 ```
 
-Changing `vue.files` limits Vue rules and macro globals without changing the language rules for other components. See [Components](./components.md) for Vue, Svelte, and Astro examples.
+Changing `vue.files` limits Vue rules and macro globals without changing the language rules for other components. See [Vue, Svelte, and Astro Files](./components.md) for examples.
 
 ## Oxfmt Pairing
 

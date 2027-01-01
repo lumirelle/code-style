@@ -25,7 +25,7 @@ const GUIDE: DefaultTheme.NavItemWithLink[] & DefaultTheme.SidebarItem[] = [
     link: '/guide/type-aware',
   },
   {
-    text: 'Components',
+    text: 'Vue, Svelte, and Astro Files',
     link: '/guide/components',
   },
   {

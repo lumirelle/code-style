@@ -1,4 +1,4 @@
-# Components
+# Vue, Svelte, and Astro Files
 
 Oxlint checks scripts in Vue and Svelte components, as well as frontmatter and supported `<script>` blocks in Astro pages. The factory selects JavaScript or TypeScript rules for the whole file, even when a component contains scripts in both languages.
 

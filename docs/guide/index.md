@@ -66,7 +66,7 @@ Use `@lumirelle/code-style/vue` for Vue applications or `@lumirelle/code-style/r
 - [Oxlint & Oxfmt Configuration](./configuration.md) shows how to override individual rules, change file patterns, and ignore generated files.
 - [TypeScript Config](./typescript.md) explains the shared `tsconfig.json` fragments.
 - [Type-Aware Linting](./type-aware.md) explains how to enable checks that need type information and how to share that setting across a workspace.
-- [Components](./components.md) covers which parts of Vue, Svelte, and Astro files Oxlint checks.
+- [Vue, Svelte, and Astro Files](./components.md) covers which parts of these files Oxlint checks.
 - [CLI and Editors](./usage.md) explains how to run Oxlint from different directories, configure your editor, and use Oxfmt alongside Oxlint.
 - [Migrating from `@lumirelle/linter-config`](./migrating-from-linter-config.md) walks you through upgrading from the previous linter configuration.
 - [Migrating from `@lumirelle/tsconfig`](./migrating-from-tsconfig.md) explains how to move from the standalone TypeScript config package.
