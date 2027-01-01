@@ -73,7 +73,7 @@ Root and nested configs read that setting to select rules.
 
 Different copies of the package can share type-aware settings if they use a compatible registry protocol and a shared JavaScript context. The factory uses a versioned `Symbol.for` key and builds each config key with `realpathSync`, forward slashes, and case folding on Windows. This allows a root config and its nested configs to find the same entry even when symlinks or different path spellings refer to one file.
 
-When Oxlint reloads a config, the factory replaces the previous setting or removes it if you omit `typeAware`. A nested config uses the nearest valid ancestor's setting. To detect edits,
+To support config reloads in `oxlint --lsp`, the factory replaces the previous setting when Oxlint reloads a config, or removes it if you omit `typeAware`. A nested config uses the nearest valid ancestor's setting. To detect edits,
 deletions, and replacements, the factory checks the file's inode, size, and modification and change times at nanosecond precision.
 
 ## Known Limits
