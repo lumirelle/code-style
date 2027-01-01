@@ -41,7 +41,7 @@ When you enable type-aware linting, the factory disables the syntax-only rules i
 | `unicorn/prefer-string-starts-ends-with` | `typescript/prefer-string-starts-ends-with` |
 | `unicorn/prefer-includes`                | `typescript/prefer-includes`                |
 
-When you disable type-aware linting, the configuration re-enables the fallback rules in the left column. The type-aware rules remain in the configuration, but Oxlint ignores them while type-aware linting is disabled. Keeping those rules in the configuration lets you run them with `--type-aware` without editing the file. Neither `typeCheck` nor `--type-check` changes which rules the factory selects.
+When you disable type-aware linting, the configuration re-enables the fallback rules in the left column. The type-aware rules remain in the configuration, but Oxlint ignores them while type-aware linting is disabled.
 
 ## Backend Selection
 
