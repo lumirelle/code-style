@@ -107,7 +107,7 @@ The factory looks for the nearest `package.json` starting in the directory that 
 To override detection, set the corresponding option to `true` or pass an options object to enable the rules. Set it to `false` to disable them. You can customize JavaScript rules but cannot disable the entire set.
 
 See the [configuration guide][docs-configuration] for file patterns, ignores, and overrides.
-The [components guide][docs-components] explains which parts of Vue, Svelte, and Astro files Oxlint checks. For workspace and editor setup, see [CLI and Editors][docs-usage].
+The [Vue, Svelte, and Astro files guide][docs-components] explains which parts of these files Oxlint checks. Rules match the physical file, so these files follow the project-level JavaScript or TypeScript rules regardless of the `lang` attribute on each `<script>` block. For workspace and editor setup, see [CLI and Editors][docs-usage].
 If you're upgrading from the previous major version (`@lumirelle/linter-config@0.1.x`), start with [Migrating from `@lumirelle/linter-config`][docs-migration].
 
 ### Type-Aware Linting
@@ -151,7 +151,7 @@ mise run play react # Lint the React example
 The factory is just a wrapper with some default options setup for `defineConfig` of `oxfmt`.
 
 See the [configuration guide][docs-configuration] for file patterns, ignores, and overrides.
-The [components guide][docs-components] explains which parts of Vue, Svelte, and Astro files Oxlint checks. For workspace and editor setup, see [CLI and Editors][docs-usage].
+The [Vue, Svelte, and Astro files guide][docs-components] explains which parts of these files Oxlint checks. For workspace and editor setup, see [CLI and Editors][docs-usage].
 
 ## TypeScript Configuration
 
