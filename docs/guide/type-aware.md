@@ -53,8 +53,7 @@ Installing a backend or adding `tsconfig.json` doesn't enable TypeScript rules o
 
 If your project uses TypeScript project references, build the packages you depend on before linting. Missing declaration files can cause `typescript/TS2307` and prevent the backend from checking imported types.
 
-Oxlint still checks the syntax of files outside your `tsconfig.json` include patterns.
-The backend can use an inferred fallback program for some type-aware checks, but it may lack the project's compiler options, ambient declarations, and type information needed to resolve imports. See [Type-Aware Linting](https://oxc.rs/docs/guide/usage/linter/type-aware.html),
+Files outside your `tsconfig.json` `include` patterns are not excluded from linting. Oxlint still checks their syntax, and the backend may include them in an inferred fallback program for some type-aware checks. However, that program may lack the project's compiler options, ambient declarations, and type information needed to resolve imports, so the results may be incomplete. See [Type-Aware Linting](https://oxc.rs/docs/guide/usage/linter/type-aware.html),
 [tsgolint #1605](https://github.com/oxc-project/tsgolint/issues/1605), and [tsgolint #1242](https://github.com/oxc-project/tsgolint/issues/1242).
 
 ### Content Mappers
