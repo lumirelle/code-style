@@ -88,4 +88,4 @@ If the factory can't read a root setting, nested configs use the syntax-only rul
 - **Wrappers:** For example, when a shared helper in another package calls `oxlint()`, the factory resolves the helper's location instead of the calling config. A wrapper command that doesn't forward `--type-aware` also drops the CLI flag. Call the factory in the root config and [forward the flags](./usage.md#scripts-and-wrappers).
 - **Editors and Composer:** The factory records the options you pass to `oxlint()`. Later Composer edits and editor settings don't update that record. The reload check only inspects the recorded config file, so editing an imported helper file alone may not invalidate it.
 
-For components that mix JavaScript and TypeScript, see [Physical Path Limits](./components.md#physical-path-limits).
+For Vue, Svelte, and Astro files that mix JavaScript and TypeScript, see [Physical Path Limits](./components.md#physical-path-limits).
