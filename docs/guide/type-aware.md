@@ -68,7 +68,7 @@ Without it, Oxlint reports `typescript(tsconfig-error): Content mappers require 
 If you want to use nested configs in a monorepo, use this package in the root config and set `typeAware` on the root factory.
 Run Oxlint from the workspace root so it loads the root config first.
 
-The factory records the root setting on `globalThis` in Oxlint's JavaScript runtime.
+The factory records the type-aware setting of the root config on `globalThis` in Oxlint's JavaScript runtime.
 Nested configs read that setting to select rules. They don't copy the root options or inherit the root package's dependencies.
 
 Different copies of the package can share settings if they use a compatible registry protocol and a shared JavaScript context. The factory uses a versioned `Symbol.for` key and identifies each config by its normalized real path. It normalizes path separators and folds case on Windows.
