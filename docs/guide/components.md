@@ -1,6 +1,6 @@
 # Vue, Svelte, and Astro Files
 
-Oxlint checks scripts in Vue and Svelte components, as well as frontmatter and supported `<script>` blocks in Astro pages. The factory selects JavaScript or TypeScript rules for the whole file, even when a component contains scripts in both languages, because Oxlint does not detect the language configured on each `<script>` block. For example, a `<script>` block and a `<script lang="ts">` block in the same file use the same project-level rule set.
+Oxlint checks scripts in Vue and Svelte components, as well as frontmatter and supported `<script>` blocks in Astro pages. The factory selects TypeScript rules for the whole file when TypeScript is enabled, and JavaScript rules otherwise, even when a component contains scripts in both languages. This happens because Oxlint does not detect the language configured on each `<script>` block. For example, a `<script>` block and a `<script lang="ts">` block in the same file use the same project-level rule set.
 
 ## Vue
 
