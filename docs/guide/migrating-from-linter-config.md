@@ -170,7 +170,7 @@ The `import/*`, `unicorn/*`, `jsdoc/*`, `node/*`, `vue/*`, and `jsx-a11y/*` pref
 | `lumirelle/test/rules`                                                               | `lumirelle/jest`, `lumirelle/vitest`                                           |
 
 The JavaScript and TypeScript blocks now include the `imports`, `unicorn`, and `jsdoc` rules.
-If you want an override to apply to both languages, set it in both blocks. See [Named Blocks](./configuration.md#named-blocks) for the full list.
+If you want an override to apply to both languages, set it in both blocks, pass a global config to `oxlint()`, or use the Composer's `.append()` or `.overrideRules()` method. See [Named Blocks](./configuration.md#named-blocks) for the full list.
 
 ## Overrides and Composition
 
