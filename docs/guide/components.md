@@ -18,6 +18,7 @@ Files outside that scope still receive the project's JavaScript or TypeScript ru
 ## Svelte and Astro
 
 Oxlint extracts `<script>` blocks from Svelte components and frontmatter and supported `<script>` blocks from Astro pages. You don't need to configure a separate parser.
+Like Vue files, Svelte and Astro files use TypeScript rules when TypeScript is enabled, and JavaScript rules otherwise, regardless of the `lang` attribute on each `<script>` block.
 The package has no `svelte` or `astro` option and adds no framework-specific rules for these files.
 Don't rely on these checks to cover markup, template expressions, or styles.
 

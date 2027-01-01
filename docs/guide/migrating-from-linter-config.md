@@ -334,7 +334,7 @@ For Zed, JetBrains IDEs, Neovim, and other editors that use `oxlint --lsp`, see 
 If nested packages report different rules after migration, check that the root config calls the factory first and that all package copies share a compatible registry protocol and a JavaScript context. [Known Limits](./type-aware.md#known-limits) covers separate processes,
 wrappers, config reloads, and changes made through the Composer.
 
-Oxlint matches the physical `.vue`, `.svelte`, or `.astro` file path. In a TypeScript project, even components written entirely in JavaScript use TypeScript rules. If you relied on `no-undef` for those components, restore it for the paths you know contain only JavaScript:
+Oxlint matches the physical `.vue`, `.svelte`, or `.astro` file path. When TypeScript is enabled, even components written entirely in JavaScript use TypeScript rules; when it is disabled, even components containing TypeScript use JavaScript rules. If you relied on `no-undef` for components written only in JavaScript, restore it for their paths:
 
 ```ts
 // oxlint.config.ts
