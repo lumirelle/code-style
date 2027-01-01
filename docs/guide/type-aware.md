@@ -84,7 +84,7 @@ If the factory can't read a root setting, nested configs use the syntax-only rul
 - **Evaluation order:** If Oxlint loads a child config first, the root setting isn't available yet.
   Running Oxlint from a child directory can skip the root config entirely.
 - **Isolated contexts:** Workers and separate JavaScript runtimes can't read each other's settings.
-- **Protocol mismatch:** Package copies that use different registry protocols can't share settings. The protocol version determines compatibility. A change to the protocol version is treated as a breaking change and released in a major version.
+- **Protocol mismatch:** Package copies that use different registry protocols can't share settings. The protocol version determines compatibility. A change to the protocol version is treated as a breaking change and released in a major version. Therefore, you should avoid mixing different major versions of the package in one workspace.
 - **Wrappers:** A script can hide the calling config's location or drop CLI flags. Call the factory in the root config and [forward the flags](./usage.md#scripts-and-wrappers).
 - **Editors and Composer:** The factory records the options you pass to `oxlint()`. Later Composer edits and editor settings don't update that record. Changes to an imported dependency alone may not invalidate it either.
 
