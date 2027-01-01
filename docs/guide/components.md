@@ -17,23 +17,13 @@ When TypeScript is enabled, the factory also enables `vue/define-emits-declarati
 Use `vue.files` to limit Vue rules, macro globals, and Vue overrides to specific components.
 Files outside that scope still receive the project's JavaScript or TypeScript rules. The same applies to all `.vue` files if you set `vue: false`.
 
-## Svelte
+## Svelte and Astro
 
-Oxlint extracts `<script>` blocks from Svelte components. You don't need to configure a separate parser.
+Oxlint extracts `<script>` blocks from Svelte components and frontmatter and supported `<script>` blocks from Astro pages. You don't need to configure a separate parser.
 
-Like Vue files, Svelte files use TypeScript rules when TypeScript is enabled, and JavaScript rules otherwise, regardless of the `lang` attribute on each `<script>` block.
+Like Vue files, Svelte and Astro files use TypeScript rules when TypeScript is enabled, and JavaScript rules otherwise, regardless of the `lang` attribute on each `<script>` block.
 
-The package has no `svelte` option and adds no Svelte-specific rules.
-
-Don't rely on these checks to cover markup, template expressions, or styles.
-
-## Astro
-
-Oxlint extracts frontmatter and supported `<script>` blocks from Astro pages. You don't need to configure a separate parser.
-
-Like Vue files, Astro files use TypeScript rules when TypeScript is enabled, and JavaScript rules otherwise, regardless of the `lang` attribute on each `<script>` block.
-
-The package has no `astro` option and adds no Astro-specific rules.
+The package has no `svelte` or `astro` option and adds no framework-specific rules for these files.
 
 Don't rely on these checks to cover markup, template expressions, or styles.
 
