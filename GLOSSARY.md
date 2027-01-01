@@ -1,6 +1,6 @@
 # Glossary
 
-Lumirelle's shared Oxlint and Oxfmt configurations give projects a common starting point for linting and formatting.
+Lumirelle's shared Oxlint, Oxfmt and TypeScript configurations give projects a common starting point for linting, formatting and type checking.
 
 ## Language
 
