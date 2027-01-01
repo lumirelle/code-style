@@ -29,7 +29,7 @@ Oxlint rejects `--type-check` or `typeCheck: true` unless you also enable type-a
 
 ## Rule Selection
 
-When you enable type-aware linting, the factory disables the syntax-only rules in the left column and replaces them with the corresponding type-aware rules. The first two replacements apply to both JavaScript and TypeScript. The rest apply only to TypeScript.
+When you enable type-aware linting, the factory disables the syntax-only rules in the left column and replaces them with the corresponding type-aware rules. The first two replacements apply to both JavaScript and TypeScript files. The rest apply only to TypeScript files.
 
 | Syntax-only rule                         | Type-aware rule                             |
 | ---------------------------------------- | ------------------------------------------- |
