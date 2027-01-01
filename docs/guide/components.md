@@ -1,6 +1,6 @@
 # Vue, Svelte, and Astro Files
 
-Oxlint checks scripts in Vue and Svelte components, as well as frontmatter and supported `<script>` blocks in Astro pages. The factory selects TypeScript rules for the whole file when TypeScript is enabled, and JavaScript rules otherwise, even when a component contains scripts in both languages. This happens because Oxlint does not detect the language configured on each `<script>` block. For example, a `<script>` block and a `<script lang="ts">` block in the same file use the same project-level rule set.
+Oxlint checks only scripts in Vue and Svelte components, as well as frontmatter and supported `<script>` blocks in Astro pages. This support is still a work in progress; see [oxc-project/oxc#30721](https://github.com/oxc-project/oxc/issues/30721) for the tracking issue. The factory selects TypeScript rules for the whole file when TypeScript is enabled, and JavaScript rules otherwise, even when a component contains scripts in both languages. This happens because Oxlint does not detect the language configured on each `<script>` block. For example, a `<script>` block and a `<script lang="ts">` block in the same file use the same project-level rule set.
 
 ## Vue
 
@@ -23,7 +23,7 @@ Oxlint extracts `<script>` blocks from Svelte components and frontmatter and sup
 
 Like Vue files, Svelte and Astro files use TypeScript rules when TypeScript is enabled, and JavaScript rules otherwise, regardless of the `lang` attribute on each `<script>` block.
 
-The package has no `svelte` or `astro` option and adds no framework-specific rules for these files. Oxlint's support for these files is still a work in progress; see [oxc-project/oxc#30721](https://github.com/oxc-project/oxc/issues/30721) for the tracking issue.
+The package has no `svelte` or `astro` option and adds no framework-specific rules for these files.
 
 ## Physical Path Limits
 
