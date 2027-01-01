@@ -71,7 +71,7 @@ Run Oxlint from the workspace root so it loads the root config first.
 The factory records the type-aware setting of the root config on `globalThis` in Oxlint's JavaScript runtime.
 Root and nested configs read that setting to select rules.
 
-Different copies of the package can share type-aware settings if they use a compatible registry protocol and a shared JavaScript context. The factory uses a versioned `Symbol.for` key and identifies each config by its normalized real path. It normalizes path separators and folds case on Windows.
+Different copies of the package can share type-aware settings if they use a compatible registry protocol and a shared JavaScript context. This allows a root config and its nested configs to find the same entry even when symlinks or different path spellings refer to one file. The factory uses a versioned `Symbol.for` key and builds each config key with `realpathSync`, forward slashes, and case folding on Windows.
 
 When Oxlint reloads a config, the factory replaces the previous setting or removes it if you omit `typeAware`. A nested config uses the nearest valid ancestor's setting. To detect edits,
 deletions, and replacements, the factory checks the file's inode, size, and modification and change times at nanosecond precision.
