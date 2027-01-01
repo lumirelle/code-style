@@ -101,9 +101,7 @@ For React projects. It extends `@lumirelle/code-style/ts`.
    }
    ```
 
-   Use `@lumirelle/code-style/vue` for Vue applications and `@lumirelle/code-style/react` for React applications.
-
-3. Choose the example closest to your project:
+   Use `@lumirelle/code-style/vue` for Vue applications and `@lumirelle/code-style/react` for React applications. You can also refer to the examples closest to your project:
 
    - [Library](https://github.com/lumirelle/code-style/tree/main/packages/config/examples/lib): TypeScript library.
      - [Basic](https://github.com/lumirelle/code-style/tree/main/packages/config/examples/lib/basic)
