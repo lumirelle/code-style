@@ -6,6 +6,8 @@ Oxlint checks scripts in Vue and Svelte components, as well as frontmatter and s
 
 The factory enables Vue rules when the nearest `package.json` lists `vue` in `dependencies` or `devDependencies`. Set `vue: true` to enable them explicitly or `vue: false` to disable them.
 
+Vue files use TypeScript rules when TypeScript is enabled, and JavaScript rules otherwise, regardless of the `lang` attribute on each `<script>` block.
+
 By default, `lumirelle/vue` applies to all `.vue` files. For components that use `<script setup>`,
 the block enables `vue/no-import-compiler-macros` and treats the following script-setup macros as read-only globals: `defineProps`, `defineEmits`, `defineExpose`, `defineOptions`, `defineSlots`,
 `defineModel`, and `withDefaults`.
